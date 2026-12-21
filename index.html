@@ -144,13 +144,32 @@ section.blk{padding:24px 0 16px}
 .mini div.t{background:var(--ink);color:var(--card);font-weight:700}
 .mini span{display:block;font-size:11px;opacity:.8}
 .plan ul{margin:0;padding-left:18px;font-size:15px}
-.plan>button{margin-top:auto;min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--card);font-weight:700;font-size:16px}
+.curp{margin:0 0 8px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.sub{font-size:26px;margin:26px 0 4px}
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mw h4{margin:0;font:800 24px/1.05 "Barlow Condensed",sans-serif}
+.mw p{margin:0;font-size:14px;color:var(--mut)}
+.mw.add{align-items:center;justify-content:center;min-height:120px;border:2px dashed var(--line);background:none;color:var(--mut);font-weight:700;font-size:16px}
+.mw.add b{font-size:34px;line-height:1;color:var(--acc)}
+.prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.prow button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;padding:0 10px}
+.prow .pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.warn{color:var(--acc)!important}
+.nofig{flex:none;width:54px;height:48px;border-radius:8px;background:var(--line)}
+.plan>button{min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--card);font-weight:700;font-size:16px}
 .plan.cur>button{background:var(--acc);color:#fff}
 </style>
 <section class="blk view" id="v-planos"><div class="wrap">
   <h2>Escolha seu plano semanal</h2>
   <p class="intro">Cada plano distribui os treinos pelos dias da semana. Você pode trocar quando quiser — os check-ins já feitos continuam no histórico.</p>
+  <p class="curp" id="curplan"></p>
+  <h3 class="sub">Meus treinos</h3>
+  <p class="intro">Monte treinos com os exercícios que quiser e faça quando der vontade, com ou sem plano.</p>
+  <div class="mine" id="mine"></div>
+  <h3 class="sub">Planos prontos</h3>
   <div class="plans" id="plans"></div>
+  <datalist id="exlib"></datalist>
 </div></section>
 
 <style>
@@ -259,6 +278,7 @@ dialog#how::backdrop{background:#0b0c0ecc}
 .hw{padding:20px 22px 22px;position:relative}
 #hclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:10px;background:var(--bg);font-size:24px;line-height:1}
 #hname{font-size:36px;margin-right:48px}
+.heq:empty{display:none}
 .heq{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:var(--sup);color:var(--card);font-weight:600;font-size:14px}
 #hfig{display:block;width:100%;height:auto;aspect-ratio:200/172;margin:12px 0 4px;background:var(--bg);border-radius:12px}
 #hset{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc);margin:6px 0 4px}
@@ -267,6 +287,23 @@ dialog#how::backdrop{background:#0b0c0ecc}
 .hnav button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 .hnav button:disabled{opacity:.4}
 </style>
+<style>
+dialog#dlg{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog#dlg::backdrop{background:#0b0c0ecc}
+#dlgf{padding:20px 22px 22px;position:relative}
+#dlgf h3{font-size:32px;margin:0 48px 6px 0}
+.dx{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:10px;background:var(--bg);font-size:24px;line-height:1}
+.drows{display:grid;gap:8px;margin:12px 0}
+.drow{display:grid!important;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:10px;margin:0!important}
+.drow select{width:100%}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;margin-bottom:6px}
+.erow input{margin:0!important}
+.erow button{border:0;background:var(--bg);border-radius:10px;font-size:20px;color:var(--mut)}
+.dbtns{display:grid;gap:8px;margin-top:16px}
+.gbtn{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
+#dlgf .lbl{margin:14px 0 2px}
+</style>
+<dialog id="dlg"><form id="dlgf" novalidate></form></dialog>
 <dialog id="how" aria-labelledby="hname"><div class="hw">
   <button type="button" id="hclose" aria-label="Fechar">×</button>
   <p class="eb" id="hctx"></p>
@@ -330,22 +367,25 @@ function del(id){delete DOCS[id];derive();render();
  chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).delete()).catch(()=>setSync('Falha ao apagar — tente de novo'))}
 function setSync(t){$('sync').textContent=t}
 
-const plan=()=>PLANS.find(p=>p.id===S.settings?.plan)||null;
-const pById=id=>PLANS.find(p=>p.id===id)||plan();
-const sched=k=>{const p=plan();return p?p.week[wd(fromKey(k))]:null};
+const CUSTOM=()=>{const w=DOCS.custom?.w;return w&&typeof w==='object'?w:{}};
+function allPlans(){const w=CUSTOM(),out=PLANS.slice();if(Object.keys(w).length)out.push({id:'custom',name:'Meu plano',level:'Personalizado',desc:'Seus próprios treinos, nos dias que você escolher.',week:[null,null,null,null,null,null,null],w});return out}
+const weekOf=p=>{const d=S.settings?.days?.[p.id];const wk=Array.isArray(d)&&d.length===7?d:p.week;return wk.map(x=>x&&p.w[x]?x:null)};
+const plan=()=>allPlans().find(p=>p.id===S.settings?.plan)||null;
+const pById=id=>allPlans().find(p=>p.id===id)||plan();
+const sched=k=>{const p=plan();return p?weekOf(p)[wd(fromKey(k))]:null};
 function base(k){const c=S.c[k]||{};const p=plan();return{date:k,plan:c.plan||p?.id||'',workout:c.workout||sched(k)||'rest',ticks:c.ticks||[],done:!!c.done,effort:c.effort||'',note:c.note||'',at:c.at||0}}
 const trained=c=>c&&c.done&&c.workout&&c.workout!=='rest';
 function status(k){const c=S.c[k],t=TODAY();
  if(trained(c))return'ok';if(c&&c.done)return'rd';
  if(k>t)return'fu';if(k<t&&sched(k)&&k>=(S.settings?.since||''))return'miss';return''}
-function wName(c){const P=pById(c.plan);return c.workout==='rest'?'Descanso':(P?.w[c.workout]?.n||c.workout)}
+function wName(c){if(c.workout==='rest')return'Descanso';const P=pById(c.plan);return P?.w[c.workout]?.n||c.wn||'Treino'}
 
 /* ---------- Como fazer ---------- */
 const MV=n=>window.MOVES?.info(n)||null;
 const TH={};const thumb=id=>TH[id]||(TH[id]=`<svg class="fig" viewBox="0 -12 200 172" aria-hidden="true">${MOVES.frame(id,.8)}</svg>`);
 let hw={W:null,i:0,raf:0,t0:0};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-function drawHow(now){const f=MV(hw.W.ex[hw.i][0]);if(!f)return;const u=((now-hw.t0)/2800)%1;
+function drawHow(now){const f=MV(hw.W.ex[hw.i][0]);if(!f){$('hfig').innerHTML='<text x="100" y="80" text-anchor="middle" font-size="11" fill="var(--mut)">Sem animação para este exercício</text>';return}const u=((now-hw.t0)/2800)%1;
  const e=RM.matches?(u<.5?0:1):MOVES.ease(u);$('hfig').innerHTML=MOVES.frame(f.id,e);hw.raf=requestAnimationFrame(drawHow)}
 function showHow(){const[n,sr]=hw.W.ex[hw.i],f=MV(n);
  $('hctx').textContent=hw.W.n+' · exercício '+(hw.i+1)+' de '+hw.W.ex.length;
@@ -367,15 +407,21 @@ function renderToday(){
  $('tdate').textContent=(sel===t?'Hoje · ':'')+DF[wd(d)]+', '+d.getDate()+' de '+MES[d.getMonth()];
  const wsel=$('wsel'),body=$('tbody');
  if(!ready){$('tname').textContent='Carregando…';$('tsub').textContent='';wsel.hidden=true;body.hidden=true;return}
- if(!p&&!S.c[sel]){$('tname').textContent='Escolha um plano';$('tsub').innerHTML='Selecione um <a href="#planos">plano semanal</a> para ver o treino de cada dia.';wsel.hidden=true;body.hidden=true;return}
+ const cw=Object.entries(CUSTOM());
+ if(!pById(S.c[sel]?.plan)||(!p&&!S.c[sel])){$('tname').textContent='Sem plano ativo';
+  $('tsub').innerHTML='Escolha um <a href="#planos">plano semanal</a>'+(cw.length?' ou faça um dos seus treinos:':' ou <a href="#planos">crie um treino seu</a> para treinar livre.');
+  body.hidden=true;wsel.hidden=!cw.length;
+  wsel.innerHTML='<option value="">Treino livre…</option>'+cw.map(([k,v])=>`<option value="custom:${esc(k)}">${esc(v.n)}</option>`).join('');wsel.value='';return}
  body.hidden=false;wsel.hidden=false;
- const b=base(sel),P=pById(b.plan),w=b.workout,future=sel>t;
- wsel.innerHTML=Object.entries(P.w).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')+'<option value="rest">Descanso</option>';
- wsel.value=w;
+ const b=base(sel),P=pById(b.plan),future=sel>t;let w=b.workout;
+ const groups=[P,plan(),cw.length?pById('custom'):null].filter((x,i,a)=>x&&a.findIndex(y=>y&&y.id===x.id)===i);
+ wsel.innerHTML=groups.map(G=>`<optgroup label="${esc(G.id==='custom'?'Meus treinos':G.name)}">${Object.entries(G.w).map(([k,v])=>`<option value="${esc(G.id)}:${esc(k)}">${esc(v.n)}</option>`).join('')}</optgroup>`).join('')+'<option value="rest">Descanso</option>';
+ if(w!=='rest'&&!P.w[w])w='rest';
+ wsel.value=w==='rest'?'rest':P.id+':'+w;
  const ul=$('exlist');
  if(w==='rest'){
-  $('tname').textContent='Descanso';
-  $('tsub').textContent='Dia de recuperação. Quer treinar mesmo assim? Troque o treino no seletor.';
+  $('tname').textContent=b.workout==='rest'?'Descanso':'Treino removido';
+  $('tsub').textContent=b.workout==='rest'?'Dia de recuperação. Quer treinar mesmo assim? Troque o treino no seletor.':'Esse treino foi apagado. Escolha outro no seletor.';
   ul.innerHTML='';$('tbar').style.width=b.done?'100%':'0';$('tprog').textContent='';
   $('ckform').hidden=true;
  }else{
@@ -403,11 +449,11 @@ function renderWeek(){
  const tm=key(mon(new Date()));
  $('wktitle').textContent=key(m)===tm?'Esta semana':(m.getDate()+' '+MES[m.getMonth()]+' – '+add(m,6).getDate()+' '+MES[add(m,6).getMonth()]);
  $('week').innerHTML=DS.map((n,i)=>{const d=add(m,i),k=key(d),c=S.c[k],P=c?pById(c.plan):p;
-  const w=c?.workout||(p?p.week[i]:null);const lab=w&&w!=='rest'?(P?.w[w]?.s||''):'—';
+  const w=c?.workout||(p?weekOf(p)[i]:null);const lab=w&&w!=='rest'?(P?.w[w]?.s||''):'—';
   return`<button type="button" class="day ${status(k)} ${k===sel?'sel':''}" data-k="${k}" aria-label="${DF[i]} ${d.getDate()}"><small>${n}${k===t?' •':''}</small><b>${d.getDate()}</b><em>${esc(lab)}</em></button>`}).join('');
  // stats
  const cm=mon(new Date());let wk=0;for(let i=0;i<7;i++)if(trained(S.c[key(add(cm,i))]))wk++;
- const target=p?p.week.filter(Boolean).length:0;
+ const target=p?weekOf(p).filter(Boolean).length:0;
  let st=0,d=new Date();if(!S.c[key(d)]?.done)d=add(d,-1);
  for(let i=0;i<500;i++){const k=key(d),c=S.c[k];if(trained(c))st++;else if(!(c&&c.done)&&sched(k)&&k>=(S.settings?.since||''))break;else if(k<(S.settings?.since||''))break;else if(!p&&!(c&&c.done))break;d=add(d,-1)}
  const total=Object.values(S.c).filter(trained).length;
@@ -421,11 +467,53 @@ function renderWeek(){
 }
 
 /* ---------- Plans ---------- */
-function renderPlans(){const cur=plan()?.id;
- $('plans').innerHTML=PLANS.map(p=>`<article class="plan ${p.id===cur?'cur':''}"><div><h3>${p.name}</h3><div class="meta">${p.level} · ${p.week.filter(Boolean).length} dias por semana</div></div><p>${p.desc}</p>
- <div class="mini">${p.week.map((w,i)=>`<div class="${w?'t':''}">${DS[i][0]}<span>${w?p.w[w].s:'—'}</span></div>`).join('')}</div>
- <div class="wks">${Object.entries(p.w).map(([k,w])=>`<details><summary>${w.n} <span>${w.ex.length} exercícios</span></summary><ul class="pex">${w.ex.map((e,i)=>{const f=MV(e[0]);return`<li><button type="button" data-hp="${p.id}" data-hw="${k}" data-hi="${i}">${f?thumb(f.id):''}<span><b>${esc(e[0])}</b><small>${f?esc(f.eq)+' · ':''}${esc(e[1])}</small></span></button></li>`}).join('')}</ul></details>`).join('')}</div>
- <button type="button" data-p="${p.id}" ${!ready?'disabled':''}>${p.id===cur?'✓ Plano atual':'Usar este plano'}</button></article>`).join('')}
+let cancelArm=false;
+function renderPlans(){const cur=plan()?.id,cw=Object.entries(CUSTOM());
+ $('curplan').innerHTML=cur?`<span>Plano atual: <b>${esc(plan().name)}</b></span>`:'<span>Nenhum plano ativo. Escolha um abaixo ou treine livre com os seus treinos.</span>';
+ $('mine').innerHTML=cw.map(([k,w])=>`<article class="mw"><h4>${esc(w.n)}</h4><p>${w.ex.length} exercício${w.ex.length===1?'':'s'} · ${esc(w.ex.slice(0,3).map(e=>e[0]).join(', '))}${w.ex.length>3?'…':''}</p><div class="prow"><button type="button" class="pri" data-go="${esc(k)}">Treinar hoje</button><button type="button" data-edit="${esc(k)}">Editar</button></div></article>`).join('')+
+  `<button type="button" class="mw add" id="addw" ${!ready?'disabled':''}><b>+</b>Criar treino</button>`;
+ $('plans').innerHTML=allPlans().map(p=>{const wk=weekOf(p),n=wk.filter(Boolean).length,c=p.id===cur;return`<article class="plan ${c?'cur':''}"><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.level)} · ${n?n+' dia'+(n>1?'s':'')+' por semana':'dias ainda não definidos'}</div></div><p>${esc(p.desc)}</p>
+ <div class="mini">${wk.map((w,i)=>`<div class="${w?'t':''}">${DS[i][0]}<span>${w?esc(p.w[w].s):'—'}</span></div>`).join('')}</div>
+ <div class="wks">${Object.entries(p.w).map(([k,w])=>`<details><summary>${esc(w.n)} <span>${w.ex.length} exercícios</span></summary><ul class="pex">${w.ex.map((e,i)=>{const f=MV(e[0]);return`<li><button type="button" data-hp="${esc(p.id)}" data-hw="${esc(k)}" data-hi="${i}">${f?thumb(f.id):'<span class="nofig"></span>'}<span><b>${esc(e[0])}</b><small>${f?esc(f.eq)+' · ':''}${esc(e[1])}</small></span></button></li>`}).join('')}</ul></details>`).join('')}</div>
+ <button type="button" class="pm" data-p="${esc(p.id)}" ${!ready?'disabled':''}>${c?'✓ Plano atual':'Usar este plano'}</button>
+ <div class="prow"><button type="button" data-days="${esc(p.id)}" ${!ready?'disabled':''}>Escolher dias</button>${c?`<button type="button" class="warn" data-cancel>${cancelArm?'Toque de novo para cancelar':'Cancelar plano'}</button>`:''}</div></article>`}).join('')}
+
+/* ---------- Diálogos: dias e treinos ---------- */
+const dlg=$('dlg'),dlgf=$('dlgf');let dlgSave=null;
+function openDlg(html,onSave){dlgf.innerHTML=html;dlgSave=onSave;if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlgf.addEventListener('submit',e=>{e.preventDefault();const r=dlgSave?.(e.submitter?.value||'save');if(r!==false)dlg.close()});
+dlgf.addEventListener('click',e=>{if(e.target.closest('[data-x]'))dlg.close()});
+const setS=o=>put('settings',{plan:S.settings?.plan||null,since:S.settings?.since||TODAY(),days:S.settings?.days||{},...o});
+function openDays(pid){const P=allPlans().find(x=>x.id===pid);if(!P)return;const wk=weekOf(P),cur=plan()?.id===pid,opts=Object.entries(P.w);
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">${esc(P.name)}</p><h3>Escolha os dias</h3><p class="note">Defina o treino de cada dia da semana. Dias sem treino ficam como descanso.</p>
+ <div class="drows">${DF.map((d,i)=>`<label class="drow"><span>${d}</span><select name="d${i}"><option value="">Descanso</option>${opts.map(([k,v])=>`<option value="${esc(k)}" ${wk[i]===k?'selected':''}>${esc(v.n)}</option>`).join('')}</select></label>`).join('')}</div>
+ <div class="dbtns">${cur?'<button class="sbtn" value="save">Salvar dias</button>':'<button class="sbtn" value="use">Salvar e usar este plano</button><button class="gbtn" value="save">Só salvar os dias</button>'}${pid!=='custom'?'<button class="gbtn" value="reset">Voltar ao padrão</button>':''}</div>`,
+ act=>{const days={...(S.settings?.days||{})};
+  if(act==='reset')delete days[pid];else days[pid]=DF.map((_,i)=>dlgf.elements['d'+i].value||null);
+  const o={days};if(act==='use'){o.plan=pid;o.since=TODAY()}setS(o);if(act==='use')location.hash='hoje'})}
+let wRows=[];
+function rowHtml(r,i){return`<div class="erow"><input name="en${i}" list="exlib" value="${esc(r[0])}" placeholder="Exercício" aria-label="Exercício ${i+1}" maxlength="60"><input name="es${i}" value="${esc(r[1])}" placeholder="3×10" aria-label="Séries e repetições" maxlength="20"><button type="button" data-rm="${i}" aria-label="Remover exercício">×</button></div>`}
+function readRows(){return wRows.map((_,i)=>[dlgf.elements['en'+i]?.value||'',dlgf.elements['es'+i]?.value||''])}
+function drawRows(){$('erows').innerHTML=wRows.map(rowHtml).join('')}
+let delArm=false;
+function openWorkout(key){const W=key?CUSTOM()[key]:null;wRows=W?W.ex.map(e=>[e[0],e[1]]):[['',''],['','']];delArm=false;
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Meus treinos</p><h3>${W?'Editar treino':'Novo treino'}</h3>
+ <label>Nome do treino<input name="wn" value="${esc(W?.n||'')}" placeholder="Ex.: Treino de peito" maxlength="40" required></label>
+ <p class="lbl">Exercícios</p><p class="note">Escolha da lista para ver a animação, ou escreva qualquer exercício.</p><div id="erows"></div>
+ <button type="button" class="gbtn" id="addrow">+ Adicionar exercício</button><p class="note" id="werr" role="alert"></p>
+ <div class="dbtns"><button class="sbtn" value="save">Salvar treino</button>${W?'<button type="button" class="gbtn warn" id="delw">Apagar treino</button>':''}</div>`,
+ ()=>{const n=dlgf.elements.wn.value.trim().slice(0,40),ex=readRows().map(r=>[r[0].trim().slice(0,60),r[1].trim().slice(0,20)||'3×10']).filter(r=>r[0]);
+  if(!n||!ex.length){$('werr').textContent=!n?'Dê um nome ao treino.':'Adicione pelo menos um exercício.';return false}
+  const k=key||'u'+Date.now().toString(36);put('custom',{w:{...CUSTOM(),[k]:{n,f:'Personalizado',s:n.slice(0,7),ex}}})});
+ drawRows();
+ $('addrow').onclick=()=>{wRows=readRows();wRows.push(['','']);drawRows();dlgf.elements['en'+(wRows.length-1)].focus()};
+ $('erows').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;wRows=readRows();wRows.splice(+b.dataset.rm,1);if(!wRows.length)wRows.push(['','']);drawRows()};
+ if(W)$('delw').onclick=e=>{if(!delArm){delArm=true;e.target.textContent='Toque de novo para apagar';return}const w={...CUSTOM()};delete w[key];put('custom',{w});dlg.close()};
+}
+$('mine').addEventListener('click',e=>{if(!ready)return;const ed=e.target.closest('[data-edit]'),go=e.target.closest('[data-go]');
+ if(e.target.closest('#addw'))openWorkout(null);else if(ed)openWorkout(ed.dataset.edit);
+ else if(go){const t=TODAY();sel=t;const o=base(t);put('c-'+t,{...o,plan:'custom',workout:go.dataset.go,ticks:[],done:false});loadSel();location.hash='hoje'}});
 
 /* ---------- Body ---------- */
 function renderBody(){
@@ -482,18 +570,25 @@ function render(){renderToday();renderWeek();renderPlans();renderBody();renderHi
 function pick(k){if(k===sel)return;sel=k;loadSel();render()}
 $('exlist').addEventListener('click',e=>{const hw=e.target.closest('[data-how]');if(hw){const o=base(sel),P=pById(o.plan),W=P?.w[o.workout];if(W)openHow(W,+hw.dataset.how);return}
  const b=e.target.closest('button[data-i]');if(!b)return;const o=base(sel),i=+b.dataset.i,s=new Set(o.ticks);s.has(i)?s.delete(i):s.add(i);put('c-'+sel,{...o,ticks:[...s].sort((a,b)=>a-b)})});
-$('wsel').addEventListener('change',e=>{const o=base(sel);put('c-'+sel,{...o,workout:e.target.value,ticks:[]})});
+$('wsel').addEventListener('change',e=>{const v=e.target.value;if(!v)return;const o=base(sel);
+ if(v==='rest')put('c-'+sel,{...o,workout:'rest',ticks:[]});
+ else{const i=v.indexOf(':');put('c-'+sel,{...o,plan:v.slice(0,i),workout:v.slice(i+1),ticks:[]})}});
 $('effort').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;eff=eff===b.textContent?'':b.textContent;renderToday()});
 $('ckbtn').addEventListener('click',()=>{const o=base(sel);if(sel>TODAY())return;
  if(o.done)put('c-'+sel,{...o,done:false,at:0});
- else{if(!o.plan&&plan())o.plan=plan().id;put('c-'+sel,{...o,done:true,effort:eff,note:$('note').value.trim().slice(0,500),at:Date.now()})}});
+ else{if(!o.plan&&plan())o.plan=plan().id;const W=pById(o.plan)?.w[o.workout];put('c-'+sel,{...o,wn:o.workout==='rest'?'Descanso':(W?.n||''),done:true,effort:eff,note:$('note').value.trim().slice(0,500),at:Date.now()})}});
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
 $('heat').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);location.hash='hoje'}});
 $('prevw').onclick=()=>pick(key(add(fromKey(sel),-7)));
 $('nextw').onclick=()=>pick(key(add(fromKey(sel),7)));
 $('todayb').onclick=()=>pick(TODAY());
-$('plans').addEventListener('click',e=>{const hw=e.target.closest('[data-hp]');if(hw){const P=PLANS.find(x=>x.id===hw.dataset.hp);openHow(P.w[hw.dataset.hw],+hw.dataset.hi);return}
- const b=e.target.closest('button[data-p]');if(!b||!ready||b.dataset.p===plan()?.id)return;put('settings',{plan:b.dataset.p,since:TODAY()});location.hash='hoje'});
+$('plans').addEventListener('click',e=>{const hw=e.target.closest('[data-hp]');if(hw){const P=allPlans().find(x=>x.id===hw.dataset.hp);if(P?.w[hw.dataset.hw])openHow(P.w[hw.dataset.hw],+hw.dataset.hi);return}
+ if(!ready)return;
+ const dy=e.target.closest('[data-days]');if(dy){openDays(dy.dataset.days);return}
+ if(e.target.closest('[data-cancel]')){if(!cancelArm){cancelArm=true;renderPlans();setTimeout(()=>{if(cancelArm){cancelArm=false;renderPlans()}},4000);return}cancelArm=false;setS({plan:null});return}
+ const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===plan()?.id)return;const P=allPlans().find(x=>x.id===b.dataset.p);
+ if(P&&!weekOf(P).some(Boolean)){openDays(P.id);return}
+ setS({plan:b.dataset.p,since:TODAY()});location.hash='hoje'});
 $('per').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;per=b.dataset.v;renderBody()});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del('w-'+b.dataset.del)});
 $('wd').value=TODAY();$('wd').max=TODAY();
@@ -503,6 +598,8 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;
  if($('w').value.trim()){if(w>=25&&w<=350&&d<=TODAY()){put('w-'+d,{date:d,kg:Math.round(w*10)/10});msg.push('Peso registrado');$('w').value=''}else msg.push('Confira o peso (25–350 kg) e a data')}
  $('fmsg').textContent=msg.join(' · ')||'Preencha altura ou peso.'});
 const ro=new ResizeObserver(()=>drawChart());ro.observe($('chart'));
+
+$('exlib').innerHTML=Object.keys(window.MOVES?.EX||{}).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join('');
 
 /* ---------- Abas ---------- */
 const VIEWS={hoje:'Meu treino',planos:'Planos',corpo:'Corpo e evolução',historico:'Histórico'};
