@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu treino</title>
 <meta name="claude:search" content="Planner de treino de academia com planos semanais prontos para escolher (Full Body, Superior/Inferior, ABCDE e Push Pull Legs) e check-in diário com checklist de exercícios. Cada exercício mostra o aparelho usado e uma animação de boneco ensinando a execução. Também registra altura e peso, calcula o IMC e mostra a evolução do peso em um gráfico por período. Visual de ficha de academia, com calendário de frequência estilo heatmap.">
 <link rel="manifest" href="/manifest.json">
@@ -18,8 +18,10 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:800}
-h2{font-size:clamp(32px,5vw,46px)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(30px,5vw,42px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -31,25 +33,21 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--iron);color:#f1efe9}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.top{background:var(--iron);color:#f1efe9;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .logo{font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
 .logo svg{width:30px;height:30px}
-#sync{font-size:13px;color:#b9bcc2}
-.top nav{display:flex;gap:16px;font-size:15px}
-.top nav a{color:#f1efe9;text-decoration:none;opacity:.85}
-.top nav a:hover{opacity:1;text-decoration:underline}
+#sync{font-size:12px;color:#b9bcc2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50%}
 </style>
 <header class="top"><div class="wrap">
-  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/><rect x="7" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="11" y="14.5" width="10" height="3" fill="#f1efe9"/><rect x="21" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="25" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/></svg>Meu treino</span>
-  <nav><a href="#planos">Planos</a><a href="#corpo">Corpo</a><a href="#historico">Histórico</a></nav>
+  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/><rect x="7" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="11" y="14.5" width="10" height="3" fill="#f1efe9"/><rect x="21" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="25" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/></svg><span id="vtitle">Meu treino</span></span>
   <span id="sync">Carregando…</span>
 </div></header>
 
 <style>
-.hero{background:var(--iron);padding:8px 0 36px}
+.hero{background:var(--iron);padding:12px 0 32px;min-height:calc(100vh - 56px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hgrid{display:flex;flex-direction:column;gap:14px}.side{display:contents}.wkhead{order:1;color:#f1efe9}.week{order:2}.today{order:3;padding:18px}.stats{order:4}}
 .today{background:var(--card);border-radius:14px;padding:24px;box-shadow:0 10px 30px #0004}
 .th{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .eb{color:var(--acc);font-weight:700;font-size:15px;margin:0 0 4px}
@@ -84,7 +82,7 @@ textarea{width:100%;margin-top:12px;min-height:64px;border:1px solid var(--line)
 .done{margin:12px 0 0;font-weight:700;color:var(--acc)}
 .done:empty{display:none}
 </style>
-<section class="hero"><div class="wrap hgrid">
+<section class="hero view" id="v-hoje"><div class="wrap hgrid">
   <article class="today" aria-live="polite">
     <div class="th">
       <div><p class="eb" id="tdate"></p><h1 id="tname">Carregando…</h1><p id="tsub"></p></div>
@@ -133,7 +131,7 @@ textarea{width:100%;margin-top:12px;min-height:64px;border:1px solid var(--line)
 </div></section>
 
 <style>
-section.blk{padding:56px 0 8px}
+section.blk{padding:24px 0 16px}
 .intro{color:var(--mut);max-width:640px;margin:8px 0 24px}
 .plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .plan{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
@@ -149,7 +147,7 @@ section.blk{padding:56px 0 8px}
 .plan>button{margin-top:auto;min-height:46px;border-radius:10px;border:0;background:var(--ink);color:var(--card);font-weight:700;font-size:16px}
 .plan.cur>button{background:var(--acc);color:#fff}
 </style>
-<section class="blk" id="planos"><div class="wrap">
+<section class="blk view" id="v-planos"><div class="wrap">
   <h2>Escolha seu plano semanal</h2>
   <p class="intro">Cada plano distribui os treinos pelos dias da semana. Você pode trocar quando quiser — os check-ins já feitos continuam no histórico.</p>
   <div class="plans" id="plans"></div>
@@ -181,7 +179,7 @@ form input{display:block;width:100%;margin-top:4px;min-height:46px;border:1px so
 .wl button:hover{color:var(--acc)}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
 </style>
-<section class="blk" id="corpo"><div class="wrap">
+<section class="blk view" id="v-corpo"><div class="wrap">
   <h2>Corpo e evolução</h2>
   <p class="intro">Registre sua altura e seu peso quando se pesar. O gráfico mostra como o peso mudou no período escolhido.</p>
   <div class="bgrid">
@@ -216,21 +214,35 @@ form input{display:block;width:100%;margin-top:4px;min-height:46px;border:1px so
 .hdays{display:grid;grid-template-rows:repeat(7,18px);gap:4px;padding:4px 0;font-size:11px;color:var(--mut)}
 .leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:10px 0 0}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.recent{list-style:none;margin:24px 0 64px;padding:0;display:grid;gap:8px}
+.recent{list-style:none;margin:24px 0 16px;padding:0;display:grid;gap:8px}
 .recent li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center}
 .recent .d{font:700 18px "Barlow Condensed",sans-serif}
 .recent .n{color:var(--mut);font-size:14px;display:block}
 .recent .e{font-size:14px;font-weight:600;color:var(--sup)}
 @media(max-width:600px){.recent li{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="blk" id="historico"><div class="wrap">
+<section class="blk view" id="v-historico"><div class="wrap">
   <h2>Histórico</h2>
-  <p class="intro">Últimas 18 semanas. Toque em um dia para ver ou registrar o treino dele.</p>
+  <p class="intro">Últimas 18 semanas. Toque em um dia para abrir o treino dele.</p>
   <div class="hwrap"><div class="hdays"><span>S</span><span></span><span>Q</span><span></span><span>S</span><span></span><span>D</span></div><div class="scroll"><div class="heat" id="heat"></div></div></div>
   <div class="leg"><span><i style="background:var(--acc)"></i>Treinou</span><span><i style="background:var(--sup)"></i>Descanso registrado</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--acc)"></i>Treino previsto não feito</span><span><i style="background:var(--line)"></i>Sem treino previsto</span></div>
   <ul class="recent" id="recent"></ul>
 </div></section>
 
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #0000001a}
+.tabs a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:62px;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current=page]{color:var(--acc)}
+.tabs a[aria-current=page] svg{stroke-width:2.6}
+@media(min-width:861px){.tabs{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:460px;border:1px solid var(--line);border-radius:18px;padding-bottom:0}}
+</style>
+<nav class="tabs" aria-label="Seções do app">
+  <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Hoje</a>
+  <a href="#planos" data-v="planos"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M6 12h12M18 6v12M21 9v6"/></svg>Planos</a>
+  <a href="#corpo" data-v="corpo"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/><circle cx="19" cy="6" r="1"/></svg>Corpo</a>
+  <a href="#historico" data-v="historico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</a>
+</nav>
 <style>
 .wks{display:grid;gap:6px}
 .wks details{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -325,7 +337,7 @@ function base(k){const c=S.c[k]||{};const p=plan();return{date:k,plan:c.plan||p?
 const trained=c=>c&&c.done&&c.workout&&c.workout!=='rest';
 function status(k){const c=S.c[k],t=TODAY();
  if(trained(c))return'ok';if(c&&c.done)return'rd';
- if(k>t)return'fu';if(k<t&&sched(k))return'miss';return''}
+ if(k>t)return'fu';if(k<t&&sched(k)&&k>=(S.settings?.since||''))return'miss';return''}
 function wName(c){const P=pById(c.plan);return c.workout==='rest'?'Descanso':(P?.w[c.workout]?.n||c.workout)}
 
 /* ---------- Como fazer ---------- */
@@ -397,7 +409,7 @@ function renderWeek(){
  const cm=mon(new Date());let wk=0;for(let i=0;i<7;i++)if(trained(S.c[key(add(cm,i))]))wk++;
  const target=p?p.week.filter(Boolean).length:0;
  let st=0,d=new Date();if(!S.c[key(d)]?.done)d=add(d,-1);
- for(let i=0;i<500;i++){const k=key(d),c=S.c[k];if(trained(c))st++;else if(!(c&&c.done)&&sched(k))break;else if(!p&&!(c&&c.done))break;d=add(d,-1)}
+ for(let i=0;i<500;i++){const k=key(d),c=S.c[k];if(trained(c))st++;else if(!(c&&c.done)&&sched(k)&&k>=(S.settings?.since||''))break;else if(k<(S.settings?.since||''))break;else if(!p&&!(c&&c.done))break;d=add(d,-1)}
  const total=Object.values(S.c).filter(trained).length;
  const ws=Object.keys(S.w).sort(),lw=ws.length?S.w[ws[ws.length-1]].kg:null;
  $('stats').innerHTML=[
@@ -454,11 +466,12 @@ function drawChart(){
 }
 
 /* ---------- History ---------- */
+function heatEnd(){const sc=$('heat').parentElement;sc.scrollLeft=sc.scrollWidth}
 function renderHist(){
  const start=add(mon(new Date()),-17*7),t=TODAY();let h='';
  for(let i=0;i<18*7;i++){const d=add(start,i),k=key(d),s=status(k);
   h+=k>t?`<span class="fu"></span>`:`<button type="button" data-k="${k}" class="${s} ${k===sel?'sel':''}" aria-label="${DF[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}" title="${d.getDate()} ${MES[d.getMonth()]}"></button>`}
- $('heat').innerHTML=h;
+ $('heat').innerHTML=h;heatEnd();
  const rec=Object.values(S.c).filter(c=>c.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
  $('recent').innerHTML=rec.length?rec.map(c=>{const d=fromKey(c.date);return`<li><span class="d">${DS[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}</span><span>${esc(wName(c))}${c.note?`<span class="n">${esc(c.note)}</span>`:''}</span><span class="e">${esc(c.effort||'')}</span></li>`}).join(''):'<li><span class="n">Seus check-ins aparecem aqui.</span></li>';
 }
@@ -475,12 +488,12 @@ $('ckbtn').addEventListener('click',()=>{const o=base(sel);if(sel>TODAY())return
  if(o.done)put('c-'+sel,{...o,done:false,at:0});
  else{if(!o.plan&&plan())o.plan=plan().id;put('c-'+sel,{...o,done:true,effort:eff,note:$('note').value.trim().slice(0,500),at:Date.now()})}});
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
-$('heat').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);scrollTo({top:0,behavior:'smooth'})}});
+$('heat').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);location.hash='hoje'}});
 $('prevw').onclick=()=>pick(key(add(fromKey(sel),-7)));
 $('nextw').onclick=()=>pick(key(add(fromKey(sel),7)));
 $('todayb').onclick=()=>pick(TODAY());
 $('plans').addEventListener('click',e=>{const hw=e.target.closest('[data-hp]');if(hw){const P=PLANS.find(x=>x.id===hw.dataset.hp);openHow(P.w[hw.dataset.hw],+hw.dataset.hi);return}
- const b=e.target.closest('button[data-p]');if(!b||!ready||b.dataset.p===plan()?.id)return;put('settings',{plan:b.dataset.p,since:TODAY()});scrollTo({top:0,behavior:'smooth'})});
+ const b=e.target.closest('button[data-p]');if(!b||!ready||b.dataset.p===plan()?.id)return;put('settings',{plan:b.dataset.p,since:TODAY()});location.hash='hoje'});
 $('per').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;per=b.dataset.v;renderBody()});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del('w-'+b.dataset.del)});
 $('wd').value=TODAY();$('wd').max=TODAY();
@@ -490,6 +503,15 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;
  if($('w').value.trim()){if(w>=25&&w<=350&&d<=TODAY()){put('w-'+d,{date:d,kg:Math.round(w*10)/10});msg.push('Peso registrado');$('w').value=''}else msg.push('Confira o peso (25–350 kg) e a data')}
  $('fmsg').textContent=msg.join(' · ')||'Preencha altura ou peso.'});
 const ro=new ResizeObserver(()=>drawChart());ro.observe($('chart'));
+
+/* ---------- Abas ---------- */
+const VIEWS={hoje:'Meu treino',planos:'Planos',corpo:'Corpo e evolução',historico:'Histórico'};
+function route(){let v=location.hash.slice(1);if(!(v in VIEWS))v='hoje';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.title=v==='hoje'?'Meu treino':VIEWS[v]+' · Meu treino';
+ scrollTo(0,0);if(v==='corpo')requestAnimationFrame(drawChart);if(v==='historico')heatEnd()}
+addEventListener('hashchange',route);route();
 
 /* ---------- Boot ---------- */
 render();
