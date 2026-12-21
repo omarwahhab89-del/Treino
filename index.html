@@ -56,7 +56,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .wk .ok{background:var(--acc);color:var(--dark)}.wk .rd{background:var(--supbg);color:#cfe0f3}
 .wk .miss{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
 .wk .sel{outline:2px solid var(--ink);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
+.stt{border-radius:16px;padding:14px 14px 12px;background:var(--card);display:grid;gap:4px;align-content:start}
+.stt.hot{background:var(--accbg)}
+.stt .v{display:flex;align-items:center;gap:8px;font:800 38px/1 "Barlow Condensed",sans-serif}
+.stt .v svg{width:28px;height:28px;color:var(--acc)}
+.stt .v small{font:700 20px "Barlow Condensed",sans-serif;color:var(--mut)}
+.stt .l{font-weight:700;font-size:15px}
+.stt .s{font-size:13px;color:var(--mut)}.stt.hot .s{color:#d9a28f}
+.segs{display:flex;gap:4px;margin:6px 0 2px}.segs i{flex:1;height:8px;border-radius:4px;background:var(--line)}.segs i.on{background:var(--acc)}
+.stt.done .segs i.on{background:#7fd3a1}
+.wtile{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.wtile .c{display:grid}.wtile small{font-size:12px;color:var(--mut)}.wtile b{font:800 26px/1.05 "Barlow Condensed",sans-serif}
+.wtile .ar{color:var(--dim);font-size:20px}
+.wtile .dl{margin-left:auto;padding:5px 10px;border-radius:999px;background:var(--bg);font-weight:700;font-size:14px;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card);font-weight:600;font-size:14px}
 .pill.hot{background:var(--accbg);color:var(--acc2);font-weight:700}
 .pill svg{width:15px;height:15px}
@@ -139,6 +152,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 
 <style>
 .sum{background:var(--card);border-radius:18px;padding:18px}
+.objc{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.objc .ic{width:40px;height:40px;border-radius:10px;background:var(--accbg);color:var(--acc2);display:grid;place-items:center;flex:none}.objc .ic svg{width:22px;height:22px}
+.objc>div{flex:1}.objc small{display:block;font-size:12px;color:var(--mut)}.objc b{font-size:17px}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big b{font:800 44px/1 "Barlow Condensed",sans-serif;color:var(--acc2)}.big span{color:var(--mut);font-size:14px}
 .gbar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--acc)}
@@ -163,6 +179,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 </style>
 <section class="view" id="v-corpo"><div class="wrap">
   <h1 class="ptitle">Corpo</h1>
+  <div class="objc" id="objc"></div>
   <div class="sum" id="csum"></div>
   <div class="hrow"><h2>Medidas</h2><button type="button" class="btnA" id="addm">+ Registrar</button></div>
   <div class="mgrid" id="mgrid"></div>
@@ -174,7 +191,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .mhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .mhead h2{flex:1;text-align:center;font-size:28px}
 .mhead button{width:46px;height:46px;border-radius:12px;border:0;background:var(--card);font-size:22px;font-weight:700}
-.msum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.msum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .msum div{background:var(--card);border-radius:12px;padding:10px 12px}
 .msum b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}.msum span{font-size:13px;color:var(--mut)}.msum .k b{color:var(--acc2)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -197,7 +214,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
   <div class="mhead"><button type="button" id="pm" aria-label="Mês anterior">‹</button><h2 id="mtitle"></h2><button type="button" id="nm" aria-label="Próximo mês">›</button></div>
   <div class="msum" id="msum"></div>
   <div class="cal" id="cal"></div>
-  <div class="leg"><span><i style="background:var(--acc)"></i>Treinou</span><span><i style="background:var(--supbg)"></i>Descanso</span><span><i style="box-shadow:inset 0 0 0 2px var(--acc)"></i>Previsto e não feito</span></div>
+  <div class="leg"><span><i style="background:var(--acc)"></i>Treinou</span><span><i style="background:var(--supbg)"></i>Descanso</span></div>
   <h2 class="sub2">Check-ins do mês</h2>
   <ul class="recent" id="recent"></ul>
 </div></section>
@@ -454,10 +471,18 @@ function stats(extra){const p=plan(),isT=k=>trained(S.c[k])||k===extra;
  let st=0,d=new Date();if(!S.c[key(d)]?.done&&key(d)!==extra)d=add(d,-1);
  for(let i=0;i<730;i++){const k=key(d),c=S.c[k];if(isT(k))st++;else if(c&&c.done){}else if(sched(k)&&k>=since())break;else if(!p||k<since())break;d=add(d,-1)}
  let total=Object.values(S.c).filter(trained).length;if(extra&&!trained(S.c[extra]))total++;
+ let best=st,run=0;const ks=Object.keys(S.c).sort();if(ks.length){let dd=fromKey(ks[0]);const end=key(new Date());for(let i=0;i<3650;i++){const k=key(dd);if(k>end)break;const c=S.c[k];if(isT(k)){run++;if(run>best)best=run}else if(c&&c.done){}else if(k===end){}else if(sched(k)&&k>=since())run=0;else if(!p||k<since())run=0;dd=add(dd,1)}}
  const ws=Object.keys(S.w).sort(),lw=ws.length?S.w[ws[ws.length-1]].kg:null;
- return{wk,target,streak:st,total,lw}}
+ return{wk,target,streak:st,best,total,lw}}
 
 /* ---------- Hoje ---------- */
+const GOALN=['Ganhar massa','Emagrecer','Condicionamento','Saúde e bem-estar'];
+function wantDir(){const g=S.profile?.onb?.goal;if(g==='Ganhar massa')return 1;if(g==='Emagrecer')return-1;
+ const gw=S.profile?.goal,ws=Object.keys(S.w).sort();if(gw&&ws.length){const a=S.w[ws[0]].kg;return gw>a?1:gw<a?-1:0}return 0}
+const dCol=d=>{const w=wantDir();if(!d||!w)return'var(--mut)';return d*w>0?'#8fdcae':'var(--acc2)'};
+function weightTile(){const ws=Object.keys(S.w).sort();if(!ws.length)return'';const f=ws[0],l=ws[ws.length-1],a=S.w[f].kg,b=S.w[l].kg,d=b-a;
+ if(ws.length<2)return`<a class="wtile" href="#corpo"><div class="c"><small>Peso</small><b>${fmt(b)} kg</b></div><span class="dl">${dlab(l)}</span></a>`;
+ return`<a class="wtile" href="#corpo" aria-label="Peso: início ${fmt(a)} kg, atual ${fmt(b)} kg"><div class="c"><small>Início · ${dlab(f)}</small><b>${fmt(a)} kg</b></div><span class="ar" aria-hidden="true">→</span><div class="c"><small>Atual</small><b>${fmt(b)} kg</b></div><span class="dl" style="color:${dCol(d)}">${d>0?'+':d<0?'−':''}${fmt(Math.abs(d))} kg</span></a>`}
 function renderHoje(){const t=TODAY(),now=new Date();
  $('hdate').textContent=DS[wd(now)]+', '+now.getDate()+' '+MES[now.getMonth()];
  const m=mon(fromKey(sel));
@@ -465,7 +490,9 @@ function renderHoje(){const t=TODAY(),now=new Date();
   const cls=[s,!s&&k===t?'td':'',!s&&sched(k)?'pl':'',k===sel?'sel':''].join(' ');
   return`<button type="button" class="${cls}" data-k="${k}" aria-label="${DF[i]}, ${d.getDate()}${s==='ok'?', treinou':s==='rd'?', descanso':''}" aria-pressed="${k===sel}"><small>${k===t?'Hoje':n[0]}</small><b>${d.getDate()}</b></button>`}).join('');
  const st=stats();
- $('chips').innerHTML=`<span class="pill hot">${IC.flame}${st.streak} ${st.streak===1?'dia seguido':'dias seguidos'}</span><span class="pill">${st.wk}${st.target?'/'+st.target:''} na semana</span>${st.lw!=null?`<span class="pill">${fmt(st.lw)} kg</span>`:''}`;
+ const tg=st.target||0,left=Math.max(0,tg-st.wk);
+ $('chips').innerHTML=`<div class="stt hot" role="group" aria-label="Sequência"><div class="v">${IC.flame}${st.streak}</div><div class="l">${st.streak===1?'dia seguido':'dias seguidos'}</div><div class="s">${st.best>st.streak?'Recorde: '+st.best+' dias':st.streak?'Seu recorde!':'Treine hoje para começar'}</div></div>
+ <div class="stt ${tg&&!left?'done':''}" role="group" aria-label="Treinos na semana"><div class="v">${st.wk}<small>${tg?'/ '+tg:''}</small></div><div class="l">treinos na semana</div>${tg?`<div class="segs" aria-hidden="true">${Array.from({length:tg},(_,i)=>`<i class="${i<st.wk?'on':''}"></i>`).join('')}</div><div class="s">${left?'Faltam '+left+(left===1?' treino':' treinos'):'Meta da semana batida!'}</div>`:'<div class="s">Escolha um plano para ter uma meta</div>'}</div>`+weightTile();
  renderCard()}
 function renderCard(){const box=$('wcard'),t=TODAY(),k=sel,c=S.c[k],d=fromKey(k),future=k>t;
  const dl=k===t?'hoje':DF[wd(d)].toLowerCase()+', '+d.getDate()+' de '+MES[d.getMonth()];
@@ -611,7 +638,7 @@ function renderPlanos(){const p=plan(),st=stats(),cw=Object.entries(CUSTOM());
   $('plist').innerHTML=(cp&&cp.id!==p?.id?`<div class="plist">${rowHtml(cp)}</div><h2 class="sub2">Treinos</h2>`:'')+
   `<div class="mine">${cw.map(([k,w])=>`<article class="mw"><h4>${esc(w.n)}</h4><p>${w.ex.length} exercício${w.ex.length===1?'':'s'} · ${esc(w.ex.slice(0,3).map(e=>e[0]).join(', '))}${w.ex.length>3?'…':''}</p><div class="prow"><button type="button" class="btnW" data-go="${esc(k)}">Treinar hoje</button><button type="button" class="btn2" data-edit="${esc(k)}">Editar</button></div></article>`).join('')}<button type="button" class="mw add" id="addw" ${!ready?'disabled':''}><b>+</b>Criar treino</button></div>`}}
 function rowHtml(x){const wk=weekOf(x),n=wk.filter(Boolean).length,o=openP===x.id;
- return`<div class="${o?'open':''}"><button type="button" class="prowb" data-open="${esc(x.id)}" aria-expanded="${o}"><div><b>${esc(x.name)}</b><small>${esc(x.level)} · ${n?n+' dia'+(n>1?'s':''):'dias a definir'}</small></div><span class="dots" aria-hidden="true">${wk.map(w=>`<i class="${w?'t':''}"></i>`).join('')}</span>${IC.chev}</button>
+ return`<div class="${o?'open':''}"><button type="button" class="prowb" data-open="${esc(x.id)}" aria-expanded="${o}"><div><b>${esc(x.name)}</b><small>${esc(x.level)} · ${n?n+' dia'+(n>1?'s':''):'dias a definir'}</small></div>${IC.chev}</button>
  ${o?`<div class="pbody"><p>${esc(x.desc)}</p><div class="mini">${miniHtml(x)}</div><p class="hint ${dayHint===x.id?'on':''}">${dayHint===x.id?'Toque nos dias acima para definir os treinos.':'Toque num dia para trocar o treino.'}</p>${wksHtml(x)}<button type="button" class="btn" data-use="${esc(x.id)}" ${!ready?'disabled':''}>Usar este plano</button></div>`:''}</div>`}
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;openP='';renderPlanos()}});
 $('v-planos').addEventListener('click',e=>{const hw=e.target.closest('[data-hp]');if(hw){const P=PB(hw.dataset.hp);if(P?.w[hw.dataset.hw])openHow(P.w[hw.dataset.hw],+hw.dataset.hi);return}
@@ -693,9 +720,11 @@ $('hnext').onclick=()=>{if(hw.i<hw.W.ex.length-1){hw.i++;showHow()}};
 
 /* ---------- Corpo ---------- */
 function renderCorpo(){const ws=Object.keys(S.w).sort(),h=S.profile?.height,goal=S.profile?.goal;
+ const og=S.profile?.onb?.goal,gi=GOALS.find(x=>x[0]===og);
+ $('objc').innerHTML=`<span class="ic">${IC[gi?gi[2]:'mass']}</span><div><small>Objetivo</small><b>${og?esc(og):'Não definido'}</b></div><button type="button" class="btn2" data-obj>${og?'Alterar':'Definir'}</button>`;
  const first=ws[0],last=ws[ws.length-1],cur=last?S.w[last].kg:null;let top='';
  if(cur!=null){const dl=cur-S.w[first].kg,sg=dl>0?'+':dl<0?'−':'';
-  top=`<div class="big"><b>${ws.length>1?sg+fmt(Math.abs(dl))+' kg':fmt(cur)+' kg'}</b><span>${ws.length>1?'desde '+dlab(first):'primeira pesagem'}</span></div>
+  top=`<div class="big"><b style="color:${ws.length>1?dCol(dl):'var(--ink)'}">${ws.length>1?sg+fmt(Math.abs(dl))+' kg':fmt(cur)+' kg'}</b><span>${ws.length>1?'desde '+dlab(first):'primeira pesagem'}</span></div>
   <p style="margin:6px 0 0">Atual <b>${fmt(cur)} kg</b> · ${goal?`Meta <b>${fmt(goal)} kg</b> <button type="button" class="lnk" data-goal style="min-height:32px">editar</button>`:'<button type="button" class="lnk" data-goal style="min-height:32px;color:var(--acc2)">Definir meta</button>'}</p>`;
   if(goal){const st=S.w[first].kg,tot=Math.abs(st-goal),left=Math.abs(cur-goal),reached=(st>=goal?cur<=goal:cur>=goal);const pc=reached?100:tot?Math.max(0,Math.min(100,Math.round((1-left/tot)*100))):0;
    top+=`<div class="gbar"><i style="width:${pc}%"></i></div><p class="note">${reached?'Meta alcançada!':'Faltam '+fmt(left)+' kg para a meta'}</p>`}
@@ -725,6 +754,9 @@ function drawChart(){const svg=$('chart');if(!svg)return;const W=svg.clientWidth
   `<circle cx="${X(t1)}" cy="${Y(v[v.length-1])}" r="5" fill="#121417" stroke="#ff5a33" stroke-width="3"/>`+
   `<text x="${L}" y="${H-6}" font-size="11" fill="#868b93">${dlab(ks[0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="#868b93">${dlab(ks[ks.length-1])}</text>`}
 const ro=new ResizeObserver(()=>drawChart());
+function openGoalPick(){const og=S.profile?.onb?.goal;
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Corpo</p><h3>Seu objetivo</h3><p class="note">Define a cor da variação do peso: verde quando vai na direção certa.</p><div class="dpick">${GOALS.map(g=>`<button value="${esc(g[0])}" class="${og===g[0]?'on':''}"><span>${g[0]}<small>${g[1]}</small></span></button>`).join('')}</div>`,
+ v=>{if(!GOALN.includes(v))return;setP({onb:{...(S.profile?.onb||{}),goal:v,skipped:0}})})}
 function openWeigh(){const h=S.profile?.height;
  openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Corpo</p><h3>Registrar pesagem</h3>
  <div class="frow"><label>Peso (kg)<input name="w" inputmode="decimal" placeholder="78,5" autofocus></label><label>Data<input name="d" type="date" value="${TODAY()}" max="${TODAY()}"></label></div>
@@ -744,7 +776,7 @@ function openMeasures(){const ms=Object.keys(S.m).sort(),l=ms.length?S.m[ms[ms.l
   if(!any){$('werr').textContent='Preencha pelo menos uma medida.';return false}const prev=S.m[o.date]||{};put('m-'+o.date,{...prev,...o})})}
 $('v-corpo').addEventListener('click',e=>{const pb=e.target.closest('.per [data-v]');if(pb){per=pb.dataset.v;renderCorpo();return}
  if(!ready)return;
- if(e.target.closest('[data-weigh]'))openWeigh();else if(e.target.closest('[data-goal]'))openNum('Meta de peso','goal','Peso desejado (kg)',25,350,S.profile?.goal);
+ if(e.target.closest('[data-obj]'))openGoalPick();else if(e.target.closest('[data-weigh]'))openWeigh();else if(e.target.closest('[data-goal]'))openNum('Meta de peso','goal','Peso desejado (kg)',25,350,S.profile?.goal);
  else if(e.target.closest('[data-height]'))openNum('Altura','height','Altura (cm)',100,250,S.profile?.height);
  else if(e.target.closest('#addm'))openMeasures();
  else{const d=e.target.closest('[data-delw]');if(d)del('w-'+d.dataset.delw)}});
@@ -754,10 +786,10 @@ function renderHist(){const t=TODAY(),y=hm.getFullYear(),m=hm.getMonth(),n=new D
  $('mtitle').textContent=MESF[m]+(y!==now.getFullYear()?' '+y:'');
  $('nm').disabled=y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth());
  let h=DS.map(d=>`<span class="wd">${d[0]}</span>`).join('')+'<span></span>'.repeat(wd(hm));let ok=0,rd=0,ms=0;
- for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d),s=status(k);if(s==='ok')ok++;else if(s==='rd')rd++;else if(s==='miss')ms++;
-  h+=k>t?`<span class="d">${i}</span>`:`<button type="button" data-k="${k}" class="${s} ${k===t?'td':''} ${k===sel?'sel':''}" aria-label="${DF[wd(d)]}, ${i} de ${MES[m]}${s==='ok'?', treinou':s==='rd'?', descanso':s==='miss'?', treino não feito':''}">${i}</button>`}
+ for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d),s0=status(k),s=s0==='miss'?'':s0;if(s==='ok')ok++;else if(s==='rd')rd++;else if(s==='miss')ms++;
+  h+=k>t?`<span class="d">${i}</span>`:`<button type="button" data-k="${k}" class="${s} ${k===t?'td':''} ${k===sel?'sel':''}" aria-label="${DF[wd(d)]}, ${i} de ${MES[m]}${s==='ok'?', treinou':s==='rd'?', descanso':''}">${i}</button>`}
  $('cal').innerHTML=h;
- $('msum').innerHTML=`<div class="k"><b>${ok}</b><span>treinos</span></div><div><b>${rd}</b><span>descansos</span></div><div><b>${ms}</b><span>não feitos</span></div>`;
+ $('msum').innerHTML=`<div class="k"><b>${ok}</b><span>treinos</span></div><div><b>${rd}</b><span>descansos</span></div>`;
  const pre=y+'-'+p2(m+1)+'-',rec=Object.values(S.c).filter(c=>c.done&&String(c.date).startsWith(pre)).sort((a,b)=>a.date<b.date?1:-1);
  $('recent').innerHTML=rec.length?rec.map(c=>{const d=fromKey(c.date);return`<li><span class="d">${DS[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}</span><span>${esc(wName(c))}<span class="n">${esc([c.dur?c.dur+' min':'',c.nsets?c.nsets+' séries':'',c.note||''].filter(Boolean).join(' · '))}</span></span><span class="e">${esc(c.effort||'')}</span></li>`}).join(''):'<li><span class="n">Nenhum check-in neste mês.</span></li>'}
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;showAll=false;location.hash='hoje';render()}});
