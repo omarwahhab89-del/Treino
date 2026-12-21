@@ -176,7 +176,6 @@ section.blk{padding:24px 0 16px}
   <div class="mine" id="mine"></div>
   <h3 class="sub">Planos prontos</h3>
   <div class="plans" id="plans"></div>
-  <datalist id="exlib"></datalist>
 </div></section>
 
 <style>
@@ -319,11 +318,31 @@ dialog#dlg::backdrop{background:#0b0c0ecc}
 .erow{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;margin-bottom:6px}
 .erow input{margin:0!important}
 .erow button{border:0;background:var(--bg);border-radius:10px;font-size:20px;color:var(--mut)}
+.erow .xbtn{min-height:46px;border:1px solid var(--line);font:600 15px Barlow,sans-serif;color:var(--ink);text-align:left;padding:0 30px 0 12px;position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.erow .xbtn::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px}
+.erow .xbtn.ph{color:var(--mut);font-weight:500}
+dialog#xdlg{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 16px));height:min(680px,calc(100dvh - 16px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0008;overflow:hidden}
+dialog#xdlg[open]{display:flex;flex-direction:column}
+dialog#xdlg::backdrop{background:#0b0c0e99}
+.xhead{padding:16px 16px 10px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.xhead h3{font-size:28px}
+.xhead input{grid-column:1/-1;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:100%}
+.xhead .dx{position:static}
+.xlist{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 10px 16px}
+.xlist h4{position:sticky;top:0;margin:0;padding:12px 6px 6px;background:var(--card);font:800 18px "Barlow Condensed",sans-serif;color:var(--acc);z-index:1}
+.xlist button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:4px 6px;border:0;border-radius:10px;background:none;text-align:left}
+.xlist button:hover,.xlist button:focus-visible{background:var(--bg)}
+.xlist svg{flex:none;width:56px;height:48px;background:var(--bg);border-radius:8px}
+.xlist b{display:block;font-weight:600;font-size:16px}
+.xlist small{display:block;font-size:13px;color:var(--mut)}
+.xlist .own{border:1px dashed var(--line);margin-top:10px;font-weight:700;justify-content:center;color:var(--acc)}
+.xempty{padding:20px 6px;color:var(--mut)}
 .dbtns{display:grid;gap:8px;margin-top:16px}
 .gbtn{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px}
 #dlgf .lbl{margin:14px 0 2px}
 </style>
 <dialog id="dlg"><form id="dlgf" novalidate></form></dialog>
+<dialog id="xdlg" aria-labelledby="xtitle"><div class="xhead"><h3 id="xtitle">Escolha o exercício</h3><button type="button" class="dx" id="xclose" aria-label="Fechar">×</button><input id="xq" type="search" placeholder="Buscar exercício…" aria-label="Buscar exercício" autocomplete="off"></div><div class="xlist" id="xlist"></div></dialog>
 <dialog id="how" aria-labelledby="hname"><div class="hw">
   <button type="button" id="hclose" aria-label="Fechar">×</button>
   <p class="eb" id="hctx"></p>
@@ -515,22 +534,22 @@ function openDay(pid,di){const P=allPlans().find(x=>x.id===pid);if(!P)return;con
   else{const wk2=weekOf(P).slice();wk2[di]=act.startsWith('w:')?act.slice(2):null;days[pid]=wk2}
   if(dayHint===pid)dayHint='';setS({days})})}
 let wRows=[];
-function rowHtml(r,i){return`<div class="erow"><input name="en${i}" list="exlib" value="${esc(r[0])}" placeholder="Exercício" aria-label="Exercício ${i+1}" maxlength="60"><input name="es${i}" value="${esc(r[1])}" placeholder="3×10" aria-label="Séries e repetições" maxlength="20"><button type="button" data-rm="${i}" aria-label="Remover exercício">×</button></div>`}
+function rowHtml(r,i){return`<div class="erow"><button type="button" class="xbtn ${r[0]?'':'ph'}" data-pick="${i}" aria-label="Exercício ${i+1}: ${esc(r[0]||'escolher')}">${esc(r[0]||'Escolher exercício')}</button><input type="hidden" name="en${i}" value="${esc(r[0])}"><input name="es${i}" value="${esc(r[1])}" placeholder="3×10" aria-label="Séries e repetições" maxlength="20"><button type="button" data-rm="${i}" aria-label="Remover exercício">×</button></div>`}
 function readRows(){return wRows.map((_,i)=>[dlgf.elements['en'+i]?.value||'',dlgf.elements['es'+i]?.value||''])}
 function drawRows(){$('erows').innerHTML=wRows.map(rowHtml).join('')}
 let delArm=false;
 function openWorkout(key){const W=key?CUSTOM()[key]:null;wRows=W?W.ex.map(e=>[e[0],e[1]]):[['',''],['','']];delArm=false;
  openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Meus treinos</p><h3>${W?'Editar treino':'Novo treino'}</h3>
  <label>Nome do treino<input name="wn" value="${esc(W?.n||'')}" placeholder="Ex.: Treino de peito" maxlength="40" required></label>
- <p class="lbl">Exercícios</p><p class="note">Escolha da lista para ver a animação, ou escreva qualquer exercício.</p><div id="erows"></div>
+ <p class="lbl">Exercícios</p><p class="note">Toque no campo para escolher na lista. Para algo que não está nela, digite na busca.</p><div id="erows"></div>
  <button type="button" class="gbtn" id="addrow">+ Adicionar exercício</button><p class="note" id="werr" role="alert"></p>
  <div class="dbtns"><button class="sbtn" value="save">Salvar treino</button>${W?'<button type="button" class="gbtn warn" id="delw">Apagar treino</button>':''}</div>`,
  ()=>{const n=dlgf.elements.wn.value.trim().slice(0,40),ex=readRows().map(r=>[r[0].trim().slice(0,60),r[1].trim().slice(0,20)||'3×10']).filter(r=>r[0]);
   if(!n||!ex.length){$('werr').textContent=!n?'Dê um nome ao treino.':'Adicione pelo menos um exercício.';return false}
   const k=key||'u'+Date.now().toString(36);put('custom',{w:{...CUSTOM(),[k]:{n,f:'Personalizado',s:n.slice(0,7),ex}}})});
  drawRows();
- $('addrow').onclick=()=>{wRows=readRows();wRows.push(['','']);drawRows();dlgf.elements['en'+(wRows.length-1)].focus()};
- $('erows').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;wRows=readRows();wRows.splice(+b.dataset.rm,1);if(!wRows.length)wRows.push(['','']);drawRows()};
+ $('addrow').onclick=()=>{wRows=readRows();wRows.push(['','']);drawRows();openPicker(wRows.length-1)};
+ $('erows').onclick=e=>{const pk=e.target.closest('[data-pick]');if(pk){openPicker(+pk.dataset.pick);return}const b=e.target.closest('[data-rm]');if(!b)return;wRows=readRows();wRows.splice(+b.dataset.rm,1);if(!wRows.length)wRows.push(['','']);drawRows()};
  if(W)$('delw').onclick=e=>{if(!delArm){delArm=true;e.target.textContent='Toque de novo para apagar';return}const w={...CUSTOM()};delete w[key];put('custom',{w});dlg.close()};
 }
 $('mine').addEventListener('click',e=>{if(!ready)return;const ed=e.target.closest('[data-edit]'),go=e.target.closest('[data-go]');
@@ -630,7 +649,26 @@ $('bform').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;
  $('fmsg').textContent=msg.join(' · ')||'Preencha altura ou peso.'});
 const ro=new ResizeObserver(()=>drawChart());ro.observe($('chart'));
 
-$('exlib').innerHTML=Object.keys(window.MOVES?.EX||{}).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">`).join('');
+/* ---------- Seletor de exercícios ---------- */
+const GRP=[['Peito',['Supino reto','Supino inclinado','Supino inclinado com halteres','Crucifixo','Crossover','Flexão de braço']],
+ ['Costas',['Puxada frontal','Puxada triângulo','Barra fixa','Pulldown','Remada curvada','Remada unilateral','Remada baixa','Face pull','Levantamento terra']],
+ ['Pernas e glúteos',['Agachamento livre','Agachamento búlgaro','Afundo','Leg press','Cadeira extensora','Cadeira flexora','Mesa flexora','Stiff','Levantamento terra romeno','Elevação pélvica','Panturrilha em pé','Panturrilha sentado']],
+ ['Ombros',['Desenvolvimento militar','Desenvolvimento com halteres','Elevação lateral','Elevação frontal','Crucifixo inverso','Encolhimento']],
+ ['Braços',['Rosca direta','Rosca martelo','Rosca concentrada','Tríceps corda','Tríceps testa','Mergulho no banco']],
+ ['Abdômen',['Prancha','Abdominal crunch']]];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let pickRow=-1;
+function drawPicker(){const q=norm($('xq').value),raw=$('xq').value.trim();let h='',any=false;
+ for(const[g,list]of GRP){const it=list.filter(n=>!q||norm(n).includes(q));if(!it.length)continue;any=true;
+  h+=`<h4>${g}</h4>`+it.map(n=>{const f=MV(n);return`<button type="button" data-x="${esc(n)}">${f?thumb(f.id):''}<span><b>${esc(n)}</b><small>${f?esc(f.eq):''}</small></span></button>`}).join('')}
+ if(!any)h+='<p class="xempty">Nenhum exercício da lista com esse nome.</p>';
+ if(raw&&!GRP.some(([,l])=>l.some(n=>norm(n)===q)))h+=`<button type="button" class="own" data-x="${esc(raw.slice(0,60))}">Usar “${esc(raw.slice(0,60))}”</button>`;
+ $('xlist').innerHTML=h}
+function openPicker(i){pickRow=i;wRows=readRows();$('xq').value='';drawPicker();$('xlist').scrollTop=0;$('xdlg').showModal()}
+$('xq').addEventListener('input',drawPicker);
+$('xclose').onclick=()=>$('xdlg').close();
+$('xdlg').addEventListener('click',e=>{if(e.target===$('xdlg')){$('xdlg').close();return}const b=e.target.closest('[data-x]');if(!b||pickRow<0)return;
+ wRows=readRows();if(wRows[pickRow])wRows[pickRow][0]=b.dataset.x;drawRows();$('xdlg').close()});
 
 /* ---------- Abas ---------- */
 const VIEWS={hoje:'Meu treino',planos:'Planos',corpo:'Corpo e evolução',historico:'Histórico'};
