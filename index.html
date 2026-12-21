@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu treino</title>
-<meta name="claude:search" content="Planner de treino de academia com planos semanais prontos para escolher (Full Body, Superior/Inferior, ABCDE e Push Pull Legs) e check-in diário com checklist de exercícios. Cada exercício mostra o aparelho usado e uma animação de boneco ensinando a execução. Também registra altura e peso, calcula o IMC e mostra a evolução do peso em um gráfico por período. Visual de ficha de academia, com calendário de frequência estilo heatmap.">
+<meta name="claude:search" content="Planner de treino de academia com planos semanais prontos para escolher (Full Body, Superior/Inferior, ABCDE e Push Pull Legs) e check-in diário com checklist de exercícios. Cada exercício mostra o aparelho usado e uma animação de boneco ensinando a execução. Também registra altura e peso, calcula o IMC e mostra a evolução do peso em um gráfico por período. Visual de ficha de academia, com calendário mensal de frequência.">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#14161a">
 <link rel="icon" href="/icon-192.png">
@@ -223,14 +223,24 @@ form input{display:block;width:100%;margin-top:4px;min-height:46px;border:1px so
 </div></section>
 
 <style>
-.heat{display:grid;grid-template-rows:repeat(7,18px);grid-auto-flow:column;grid-auto-columns:18px;gap:4px;padding:4px 0}
-.heat button,.heat span{width:18px;height:18px;border-radius:4px;border:0;padding:0;background:var(--line)}
-.heat .ok{background:var(--acc)}.heat .rd{background:var(--sup)}
-.heat .miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.heat .fu{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.heat .sel{outline:2px solid var(--ink);outline-offset:1px}
-.hwrap{display:flex;gap:6px}
-.hdays{display:grid;grid-template-rows:repeat(7,18px);gap:4px;padding:4px 0;font-size:11px;color:var(--mut)}
+.mhead{display:flex;align-items:center;gap:10px;max-width:560px;margin:4px 0 12px}
+.mhead h3{flex:1;text-align:center;font-size:28px}
+.mhead button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:700}
+.mhead button:disabled{opacity:.35}
+.msum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px;margin-bottom:14px}
+.msum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.msum b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.msum span{font-size:13px;color:var(--mut)}
+.msum .k b{color:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}
+.cal .wd{text-align:center;font-size:12px;font-weight:600;color:var(--mut);padding-bottom:2px}
+.cal button,.cal span.d{aspect-ratio:1;border-radius:10px;border:0;padding:0;background:var(--card);display:grid;place-items:center;font:700 17px "Barlow Condensed",sans-serif;color:var(--ink);position:relative}
+.cal span.d{background:transparent;color:var(--mut);opacity:.5;font-weight:600}
+.cal .ok{background:var(--acc);color:#fff}
+.cal .rd{background:var(--sup);color:var(--card)}
+.cal .miss{background:var(--card);box-shadow:inset 0 0 0 2px var(--acc)}
+.cal .td::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.cal .sel{outline:3px solid var(--ink);outline-offset:1px}
 .leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin:10px 0 0}
 .leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 .recent{list-style:none;margin:24px 0 16px;padding:0;display:grid;gap:8px}
@@ -242,9 +252,12 @@ form input{display:block;width:100%;margin-top:4px;min-height:46px;border:1px so
 </style>
 <section class="blk view" id="v-historico"><div class="wrap">
   <h2>Histórico</h2>
-  <p class="intro">Últimas 18 semanas. Toque em um dia para abrir o treino dele.</p>
-  <div class="hwrap"><div class="hdays"><span>S</span><span></span><span>Q</span><span></span><span>S</span><span></span><span>D</span></div><div class="scroll"><div class="heat" id="heat"></div></div></div>
-  <div class="leg"><span><i style="background:var(--acc)"></i>Treinou</span><span><i style="background:var(--sup)"></i>Descanso registrado</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--acc)"></i>Treino previsto não feito</span><span><i style="background:var(--line)"></i>Sem treino previsto</span></div>
+  <p class="intro">Toque em um dia para abrir o treino dele.</p>
+  <div class="mhead"><button type="button" id="pm" aria-label="Mês anterior">‹</button><h3 id="mtitle"></h3><button type="button" id="nm" aria-label="Próximo mês">›</button></div>
+  <div class="msum" id="msum"></div>
+  <div class="cal" id="cal"></div>
+  <div class="leg"><span><i style="background:var(--acc)"></i>Treinou</span><span><i style="background:var(--sup)"></i>Descanso registrado</span><span><i style="box-shadow:inset 0 0 0 2px var(--acc)"></i>Treino previsto não feito</span><span><i style="background:var(--card);box-shadow:inset 0 0 0 1px var(--line)"></i>Sem treino previsto</span></div>
+  <h3 class="sub">Check-ins do mês</h3>
   <ul class="recent" id="recent"></ul>
 </div></section>
 
@@ -409,7 +422,7 @@ function renderToday(){
  if(!ready){$('tname').textContent='Carregando…';$('tsub').textContent='';wsel.hidden=true;body.hidden=true;return}
  const cw=Object.entries(CUSTOM());
  if(!pById(S.c[sel]?.plan)||(!p&&!S.c[sel])){$('tname').textContent='Sem plano ativo';
-  $('tsub').innerHTML='Escolha um <a href="#planos">plano semanal</a>'+(cw.length?' ou faça um dos seus treinos:':' ou <a href="#planos">crie um treino seu</a> para treinar livre.');
+  $('tsub').textContent='';
   body.hidden=true;wsel.hidden=!cw.length;
   wsel.innerHTML='<option value="">Treino livre…</option>'+cw.map(([k,v])=>`<option value="custom:${esc(k)}">${esc(v.n)}</option>`).join('');wsel.value='';return}
  body.hidden=false;wsel.hidden=false;
@@ -554,14 +567,21 @@ function drawChart(){
 }
 
 /* ---------- History ---------- */
-function heatEnd(){const sc=$('heat').parentElement;sc.scrollLeft=sc.scrollWidth}
+const MESF=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let hm=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 function renderHist(){
- const start=add(mon(new Date()),-17*7),t=TODAY();let h='';
- for(let i=0;i<18*7;i++){const d=add(start,i),k=key(d),s=status(k);
-  h+=k>t?`<span class="fu"></span>`:`<button type="button" data-k="${k}" class="${s} ${k===sel?'sel':''}" aria-label="${DF[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}" title="${d.getDate()} ${MES[d.getMonth()]}"></button>`}
- $('heat').innerHTML=h;heatEnd();
- const rec=Object.values(S.c).filter(c=>c.done).sort((a,b)=>a.date<b.date?1:-1).slice(0,8);
- $('recent').innerHTML=rec.length?rec.map(c=>{const d=fromKey(c.date);return`<li><span class="d">${DS[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}</span><span>${esc(wName(c))}${c.note?`<span class="n">${esc(c.note)}</span>`:''}</span><span class="e">${esc(c.effort||'')}</span></li>`}).join(''):'<li><span class="n">Seus check-ins aparecem aqui.</span></li>';
+ const t=TODAY(),y=hm.getFullYear(),m=hm.getMonth(),n=new Date(y,m+1,0).getDate(),now=new Date();
+ $('mtitle').textContent=MESF[m]+(y!==now.getFullYear()?' '+y:'');
+ $('nm').disabled=y>now.getFullYear()||(y===now.getFullYear()&&m>=now.getMonth());
+ let h=DS.map(d=>`<span class="wd">${d[0]}</span>`).join('')+'<span></span>'.repeat(wd(hm));let ok=0,rd=0,ms=0;
+ for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=key(d),s=status(k);
+  if(s==='ok')ok++;else if(s==='rd')rd++;else if(s==='miss')ms++;
+  h+=k>t?`<span class="d">${i}</span>`:`<button type="button" data-k="${k}" class="${s} ${k===t?'td':''} ${k===sel?'sel':''}" aria-label="${DF[wd(d)]}, ${i} de ${MES[m]}${s==='ok'?', treinou':s==='rd'?', descanso':s==='miss'?', treino não feito':''}">${i}</button>`}
+ $('cal').innerHTML=h;
+ $('msum').innerHTML=`<div class="k"><b>${ok}</b><span>treinos</span></div><div><b>${rd}</b><span>descansos</span></div><div><b>${ms}</b><span>não feitos</span></div>`;
+ const pre=y+'-'+p2(m+1)+'-';
+ const rec=Object.values(S.c).filter(c=>c.done&&String(c.date).startsWith(pre)).sort((a,b)=>a.date<b.date?1:-1);
+ $('recent').innerHTML=rec.length?rec.map(c=>{const d=fromKey(c.date);return`<li><span class="d">${DS[wd(d)]}, ${d.getDate()} ${MES[d.getMonth()]}</span><span>${esc(wName(c))}${c.note?`<span class="n">${esc(c.note)}</span>`:''}</span><span class="e">${esc(c.effort||'')}</span></li>`}).join(''):'<li><span class="n">Nenhum check-in neste mês.</span></li>';
 }
 
 function render(){renderToday();renderWeek();renderPlans();renderBody();renderHist()}
@@ -578,7 +598,9 @@ $('ckbtn').addEventListener('click',()=>{const o=base(sel);if(sel>TODAY())return
  if(o.done)put('c-'+sel,{...o,done:false,at:0});
  else{if(!o.plan&&plan())o.plan=plan().id;const W=pById(o.plan)?.w[o.workout];put('c-'+sel,{...o,wn:o.workout==='rest'?'Descanso':(W?.n||''),done:true,effort:eff,note:$('note').value.trim().slice(0,500),at:Date.now()})}});
 $('week').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)pick(b.dataset.k)});
-$('heat').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);location.hash='hoje'}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pick(b.dataset.k);location.hash='hoje'}});
+$('pm').onclick=()=>{hm=new Date(hm.getFullYear(),hm.getMonth()-1,1);renderHist()};
+$('nm').onclick=()=>{if(!$('nm').disabled){hm=new Date(hm.getFullYear(),hm.getMonth()+1,1);renderHist()}};
 $('prevw').onclick=()=>pick(key(add(fromKey(sel),-7)));
 $('nextw').onclick=()=>pick(key(add(fromKey(sel),7)));
 $('todayb').onclick=()=>pick(TODAY());
@@ -607,7 +629,7 @@ function route(){let v=location.hash.slice(1);if(!(v in VIEWS))v='hoje';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title=v==='hoje'?'Meu treino':VIEWS[v]+' · Meu treino';
- scrollTo(0,0);if(v==='corpo')requestAnimationFrame(drawChart);if(v==='historico')heatEnd()}
+ scrollTo(0,0);if(v==='corpo')requestAnimationFrame(drawChart)}
 addEventListener('hashchange',route);route();
 
 /* ---------- Boot ---------- */
