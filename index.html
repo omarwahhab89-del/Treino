@@ -68,6 +68,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .exr .nm{flex:1;font-weight:600}.exr .sr{font:700 17px "Barlow Condensed",sans-serif;color:#24476b}
 .wcard .nofig{background:#e4e2dc}
 .wcard .lnk{color:#4f535a;justify-self:start;padding:0}
+.wpick{display:flex;flex-wrap:wrap;gap:6px}.wpick p{width:100%;margin:0 0 2px;font-size:13px;font-weight:700;color:#4f535a}
+.wpick button{min-height:44px;min-width:52px;padding:0 14px;border-radius:10px;border:1px solid #cfccc4;background:#fff;color:var(--dark);font-weight:700;font-size:15px}
+.wpick button[aria-checked=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.lnk.warn{color:#c2330f!important}
 .wcard .row2{display:flex;gap:8px;flex-wrap:wrap}
 .btnL{flex:1;min-height:48px;border-radius:12px;border:1px solid #cfccc4;background:#fff;color:var(--dark);font-weight:700;padding:0 14px}
 .bar{height:8px;border-radius:4px;background:#dcd9d2;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
@@ -284,12 +288,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 </style>
 
 <div class="ov" id="wo" role="dialog" aria-modal="true" aria-labelledby="woname"><div class="wrap">
-  <div class="woh"><button type="button" class="ib" id="woclose" aria-label="Sair do treino">×</button><div class="t"><b id="wotitle"></b><small id="woclock"></small></div><button type="button" class="ib" id="wolist" aria-label="Lista de exercícios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button></div>
+  <div class="woh"><button type="button" class="ib" id="woclose" aria-label="Sair do treino (o progresso fica salvo)">×</button><div class="t"><b id="wotitle"></b><small id="woclock"></small></div><button type="button" class="ib" id="wolist" aria-label="Lista de exercícios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button></div>
   <div class="wseg" id="woseg"></div>
   <button type="button" class="anim fig" id="woanim" aria-label="Ver dicas de execução"><svg id="wofig" viewBox="0 -12 200 172" aria-hidden="true"></svg></button>
   <div class="won"><h2 id="woname"></h2><div class="tags" id="wotags"></div></div>
   <div class="sets"><div class="shd"><span>Série</span><span>Carga</span><span>Reps</span><span></span></div><div class="sets" id="wosets" style="margin:0"></div></div>
   <button type="button" class="lnk addset" id="addset">+ Adicionar série</button>
+  <button type="button" class="lnk" id="wocancel" style="align-self:center;color:var(--acc2)">Cancelar este treino</button>
   <div class="wob" id="wobot"></div>
 </div></div>
 
@@ -405,7 +410,7 @@ const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
 /* ---------- Dados ---------- */
 let DOCS={},S={settings:null,profile:null,c:{},w:{},m:{}},col=null,ready=false;
 let sel=TODAY(),per='90',hm=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-let tab='prontos',openP='',showCur=false,cancelArm=false,dayHint='',showAll=false,obDone=false;
+let pickW={},cArm='',tab='prontos',openP='',showCur=false,cancelArm=false,dayHint='',showAll=false,obDone=false;
 const chains={};
 function derive(){S={settings:DOCS.settings||null,profile:DOCS.profile||null,c:{},w:{},m:{}};
  for(const[id,v]of Object.entries(DOCS)){if(id.startsWith('c-'))S.c[id.slice(2)]=v;else if(id.startsWith('w-'))S.w[id.slice(2)]=v;else if(id.startsWith('m-'))S.m[id.slice(2)]=v}}
@@ -470,13 +475,15 @@ function renderCard(){const box=$('wcard'),t=TODAY(),k=sel,c=S.c[k],d=fromKey(k)
   h=`<p class="eb">✓ ${rest?'Descanso registrado':'Treino feito'} · ${dl}</p><h1>${esc(rest?'Descanso':wName(c))}</h1><p class="sub">${rest?'Dia de recuperação.':esc([c.dur?c.dur+' min':'',c.nsets?c.nsets+' séries':'',c.vol?fmt(c.vol,0)+' kg levantados':'',c.effort||''].filter(Boolean).join(' · ')||'Check-in feito.')}</p>${c.note?`<p class="sub">“${esc(c.note)}”</p>`:''}
   <div class="row2">${!rest&&PB(c.plan)?.w[c.workout]?`<button type="button" class="btnL" data-act="resume">Ver séries</button>`:''}<button type="button" class="btnL" data-act="undo">Desfazer check-in</button></div>`;
  }else if(c&&c.start&&c.workout!=='rest'&&PB(c.plan)?.w[c.workout]){const W=PB(c.plan).w[c.workout],tot=totSets(W),dn=doneSets(c);
-  h=`<p class="eb">Em andamento · ${dl}</p><h1>${esc(W.n)}</h1><p class="sub">${dn} de ${tot} séries feitas</p><div class="bar"><i style="width:${Math.min(100,Math.round(dn/tot*100))}%"></i></div><button type="button" class="btn" data-act="resume">${IC.play}Continuar treino</button><button type="button" class="lnk" data-act="choose">Trocar de treino</button>`;
+  h=`<p class="eb">Em andamento · ${dl}</p><h1>${esc(W.n)}</h1><p class="sub">${dn} de ${tot} séries feitas</p><div class="bar"><i style="width:${Math.min(100,Math.round(dn/tot*100))}%"></i></div><button type="button" class="btn" data-act="resume">${IC.play}Continuar treino</button><div class="row2"><button type="button" class="lnk" data-act="choose">Trocar de treino</button><button type="button" class="lnk warn" data-act="cancelw">${cArm===k?'Toque de novo para cancelar':'Cancelar treino'}</button></div>`;
  }else{const sg=suggest(k);
   if(!sg){h=`<p class="eb">${dl[0].toUpperCase()+dl.slice(1)}</p><h1>Sem plano ativo</h1><p class="sub">Escolha um plano para ter seu treino de cada dia${Object.keys(CUSTOM()).length?', ou faça um treino seu':''}.</p><a class="btn" href="#planos">Escolha seu plano →</a>${Object.keys(CUSTOM()).length?`<button type="button" class="btnL" data-act="choose" ${future?'disabled':''}>Treino livre</button>`:''}`}
-  else{const W=PB(sg[0]).w[sg[1]],restDay=!!plan()&&!sched(k)&&!(c&&c.workout&&c.workout!=='rest'),tot=totSets(W),ex=showAll?W.ex:W.ex.slice(0,3);
+  else{const pw=pickW[k];if(pw&&PB(pw[0])?.w[pw[1]]){sg[0]=pw[0];sg[1]=pw[1]}
+   const pl=plan(),opts=pl?Object.entries(pl.w):[],W=PB(sg[0]).w[sg[1]],restDay=!!plan()&&!sched(k)&&!(c&&c.workout&&c.workout!=='rest'),tot=totSets(W),ex=showAll?W.ex:W.ex.slice(0,3);
    h=`<p class="eb">${restDay?'Descanso no plano · se quiser treinar:':'Treino de '+dl}</p><h1>${esc(W.n)}</h1><p class="sub">${esc(W.f)} · ${W.ex.length} exercícios · ~${Math.max(10,Math.round(tot*2.5/5)*5)} min</p>
+   ${opts.length>1?`<div class="wpick" role="radiogroup" aria-label="Escolha o treino"><p>Escolha o treino</p>${opts.map(([wk,w])=>`<button type="button" role="radio" aria-checked="${sg[0]===pl.id&&sg[1]===wk}" data-pw="${esc(pl.id)}:${esc(wk)}" aria-label="${esc(w.n)}">${esc(w.s)}</button>`).join('')}</div>`:''}
    <div class="exl">${ex.map(e=>{const f=MV(e[0]);return`<div class="exr">${f?thumb(f.id):'<span class="nofig"></span>'}<span class="nm">${esc(e[0])}</span><span class="sr">${esc(e[1])}</span></div>`}).join('')}${W.ex.length>3?`<button type="button" class="lnk" data-act="all">${showAll?'Mostrar menos':'+ '+(W.ex.length-3)+' exercícios'}</button>`:''}</div>
-   <button type="button" class="btn" data-act="choose" ${future?'disabled':''}>${future?'Disponível no dia':IC.play+(k===t?'Começar treino':'Registrar treino')}</button>`}}
+   <button type="button" class="btn" data-act="start" data-w="${esc(sg[0])}:${esc(sg[1])}" ${future?'disabled':''}>${future?'Disponível no dia':IC.play+(k===t?'Começar treino':'Registrar treino')}</button>${Object.keys(CUSTOM()).length?`<button type="button" class="lnk" data-act="choose">Fazer um dos meus treinos</button>`:''}`}}
  box.innerHTML=h;
  const L=[];if(k!==t)L.push('<button type="button" class="lnk" data-act="today">← Voltar para hoje</button>');
  if(!(c&&c.done)&&!future&&!(c&&c.start))L.push('<button type="button" class="lnk" data-act="rest">Registrar descanso</button>');
@@ -485,9 +492,12 @@ function renderCard(){const box=$('wcard'),t=TODAY(),k=sel,c=S.c[k],d=fromKey(k)
  $('next').hidden=!ns;if(ns)$('next').innerHTML=`<div><small>${nk===key(add(new Date(),1))?'Amanhã':DF[wd(fromKey(nk))]}</small><b>${esc(p.w[ns].n)}</b></div><span>${p.w[ns].ex.length} exercícios</span>`}
 function pick(k){if(k===sel)return;sel=k;showAll=false;render()}
 $('hoje-main').addEventListener('click',e=>{const wb=e.target.closest('#wk [data-k]');if(wb){pick(wb.dataset.k);return}
+ const pw=e.target.closest('[data-pw]');if(pw){const v=pw.dataset.pw,i=v.indexOf(':');pickW[sel]=[v.slice(0,i),v.slice(i+1)];showAll=false;renderCard();return}
  const b=e.target.closest('[data-act]');if(!b||!ready)return;const a=b.dataset.act,c=S.c[sel];
  if(a==='today')pick(TODAY());else if(a==='all'){showAll=!showAll;renderCard()}
- else if(a==='choose')openChooser(sel);else if(a==='resume')openWO(sel);
+ else if(a==='choose')openChooser(sel);
+ else if(a==='start'){const v=b.dataset.w,i=v.indexOf(':');startWorkout(sel,v.slice(0,i),v.slice(i+1))}
+ else if(a==='cancelw'){if(cArm!==sel){cArm=sel;renderCard();setTimeout(()=>{if(cArm){cArm='';renderCard()}},4000);return}cArm='';cancelWorkout(sel)}else if(a==='resume')openWO(sel);
  else if(a==='undo'){if(!c)return;if(c.workout==='rest')del('c-'+sel);else put('c-'+sel,{...c,done:false,at:0})}
  else if(a==='rest')put('c-'+sel,{date:sel,plan:plan()?.id||'',workout:'rest',wn:'Descanso',done:true,at:Date.now(),effort:'',note:''})});
 
@@ -507,6 +517,8 @@ function startWorkout(k,pid,wk){const c=S.c[k],W=PB(pid)?.w[wk];if(!W)return;
  openWO(k)}
 
 /* ---------- Modo treino ---------- */
+function cancelWorkout(k){const c=S.c[k];if(T&&T.k===k){T=null;clearInterval(tick);cancelAnimationFrame(araf);$('wo').classList.remove('on');document.body.classList.remove('lock')}
+ delete pickW[k];if(c&&!c.done)del('c-'+k)}
 let T=null,tick=0,araf=0,rest={end:0,total:90};
 const REST=90;
 const curW=()=>{const c=T&&S.c[T.k];return c?PB(c.plan)?.w[c.workout]||null:null};
@@ -550,6 +562,7 @@ $('wobot').addEventListener('click',e=>{if(!T)return;const r=e.target.closest('[
  if(r){if(r.dataset.r==='skip')rest.end=0;else{rest.end+=15000;rest.total+=15}drawBot();return}
  if(n){saveNow();if(n.dataset.nav==='fin'){openFin();return}T.i+=+n.dataset.nav;rest.end=0;$('wo').scrollTop=0;renderWO()}});
 $('woclose').onclick=closeWO;
+let woArm=0;$('wocancel').onclick=e=>{if(!T)return;if(!woArm){woArm=1;e.target.textContent='Toque de novo para cancelar (as séries serão apagadas)';setTimeout(()=>{woArm=0;e.target.textContent='Cancelar este treino'},4000);return}woArm=0;e.target.textContent='Cancelar este treino';cancelWorkout(T.k)};
 $('woanim').onclick=()=>{const W=curW();if(W)openHow(W,T.i)};
 $('wolist').onclick=()=>{const W=curW(),c=S.c[T.k];saveNow();
  openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">${esc(W.n)}</p><h3>Exercícios</h3><div class="dpick">${W.ex.map((e,j)=>{const f=MV(e[0]),dn=exDone(c,j);return`<button value="${j}" class="${j===T.i?'cur':''} ${dn?'done':''}">${f?thumb(f.id):'<span class="nofig"></span>'}<span>${esc(e[0])}<small>${esc(e[1])}${dn?' · feito':''}</small></span>${dn?'<em>✓</em>':''}</button>`}).join('')}</div><div class="dbtns"><button class="sbtn btn" value="fin">Finalizar treino</button></div>`,
