@@ -140,10 +140,17 @@ section.blk{padding:24px 0 16px}
 .plan .meta{font-weight:600;color:var(--sup);font-size:15px}
 .plan p{margin:0;color:var(--mut);font-size:15px}
 .mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.mini div{border-radius:6px;padding:4px 0;font-size:12px;background:var(--bg);color:var(--mut)}
-.mini div.t{background:var(--ink);color:var(--card);font-weight:700}
+.mini button{border-radius:8px;padding:6px 0;font-size:12px;background:var(--bg);color:var(--mut);border:1px solid transparent;min-height:46px;cursor:pointer}
+.mini button:hover{border-color:var(--acc)}
+.mini button.t{background:var(--ink);color:var(--card);font-weight:700}
 .mini span{display:block;font-size:11px;opacity:.8}
 .plan ul{margin:0;padding-left:18px;font-size:15px}
+.cta{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 20px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.daynote{margin:-4px 0 0;font-size:13px;color:var(--mut)}
+.daynote.hint{color:var(--acc);font-weight:600}
+.dpick{display:grid;gap:8px;margin-top:12px}
+.dpick button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:17px;text-align:left;padding:0 16px}
+.dpick button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .curp{margin:0 0 8px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .sub{font-size:26px;margin:26px 0 4px}
 .mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -422,7 +429,7 @@ function renderToday(){
  if(!ready){$('tname').textContent='Carregando…';$('tsub').textContent='';wsel.hidden=true;body.hidden=true;return}
  const cw=Object.entries(CUSTOM());
  if(!pById(S.c[sel]?.plan)||(!p&&!S.c[sel])){$('tname').textContent='Sem plano ativo';
-  $('tsub').textContent='';
+  $('tsub').innerHTML='<a class="cta" href="#planos">Escolha seu plano →</a>';
   body.hidden=true;wsel.hidden=!cw.length;
   wsel.innerHTML='<option value="">Treino livre…</option>'+cw.map(([k,v])=>`<option value="custom:${esc(k)}">${esc(v.n)}</option>`).join('');wsel.value='';return}
  body.hidden=false;wsel.hidden=false;
@@ -480,16 +487,17 @@ function renderWeek(){
 }
 
 /* ---------- Plans ---------- */
-let cancelArm=false;
+let cancelArm=false,dayHint='';
 function renderPlans(){const cur=plan()?.id,cw=Object.entries(CUSTOM());
  $('curplan').innerHTML=cur?`<span>Plano atual: <b>${esc(plan().name)}</b></span>`:'<span>Nenhum plano ativo. Escolha um abaixo ou treine livre com os seus treinos.</span>';
  $('mine').innerHTML=cw.map(([k,w])=>`<article class="mw"><h4>${esc(w.n)}</h4><p>${w.ex.length} exercício${w.ex.length===1?'':'s'} · ${esc(w.ex.slice(0,3).map(e=>e[0]).join(', '))}${w.ex.length>3?'…':''}</p><div class="prow"><button type="button" class="pri" data-go="${esc(k)}">Treinar hoje</button><button type="button" data-edit="${esc(k)}">Editar</button></div></article>`).join('')+
   `<button type="button" class="mw add" id="addw" ${!ready?'disabled':''}><b>+</b>Criar treino</button>`;
  $('plans').innerHTML=allPlans().map(p=>{const wk=weekOf(p),n=wk.filter(Boolean).length,c=p.id===cur;return`<article class="plan ${c?'cur':''}"><div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.level)} · ${n?n+' dia'+(n>1?'s':'')+' por semana':'dias ainda não definidos'}</div></div><p>${esc(p.desc)}</p>
- <div class="mini">${wk.map((w,i)=>`<div class="${w?'t':''}">${DS[i][0]}<span>${w?esc(p.w[w].s):'—'}</span></div>`).join('')}</div>
+ <div class="mini">${wk.map((w,i)=>`<button type="button" class="${w?'t':''}" data-dp="${esc(p.id)}" data-di="${i}" aria-label="${DF[i]}: ${w?esc(p.w[w].n):'descanso'}. Toque para trocar" ${!ready?'disabled':''}>${DS[i][0]}<span>${w?esc(p.w[w].s):'—'}</span></button>`).join('')}</div>
+ <p class="daynote ${dayHint===p.id?'hint':''}">${dayHint===p.id?'Toque nos dias acima para definir os treinos.':'Toque num dia para trocar o treino.'}</p>
  <div class="wks">${Object.entries(p.w).map(([k,w])=>`<details><summary>${esc(w.n)} <span>${w.ex.length} exercícios</span></summary><ul class="pex">${w.ex.map((e,i)=>{const f=MV(e[0]);return`<li><button type="button" data-hp="${esc(p.id)}" data-hw="${esc(k)}" data-hi="${i}">${f?thumb(f.id):'<span class="nofig"></span>'}<span><b>${esc(e[0])}</b><small>${f?esc(f.eq)+' · ':''}${esc(e[1])}</small></span></button></li>`}).join('')}</ul></details>`).join('')}</div>
  <button type="button" class="pm" data-p="${esc(p.id)}" ${!ready?'disabled':''}>${c?'✓ Plano atual':'Usar este plano'}</button>
- <div class="prow"><button type="button" data-days="${esc(p.id)}" ${!ready?'disabled':''}>Escolher dias</button>${c?`<button type="button" class="warn" data-cancel>${cancelArm?'Toque de novo para cancelar':'Cancelar plano'}</button>`:''}</div></article>`}).join('')}
+ ${c?`<div class="prow"><button type="button" class="warn" data-cancel>${cancelArm?'Toque de novo para cancelar':'Cancelar plano'}</button></div>`:''}</article>`}).join('')}
 
 /* ---------- Diálogos: dias e treinos ---------- */
 const dlg=$('dlg'),dlgf=$('dlgf');let dlgSave=null;
@@ -498,13 +506,14 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlgf.addEventListener('submit',e=>{e.preventDefault();const r=dlgSave?.(e.submitter?.value||'save');if(r!==false)dlg.close()});
 dlgf.addEventListener('click',e=>{if(e.target.closest('[data-x]'))dlg.close()});
 const setS=o=>put('settings',{plan:S.settings?.plan||null,since:S.settings?.since||TODAY(),days:S.settings?.days||{},...o});
-function openDays(pid){const P=allPlans().find(x=>x.id===pid);if(!P)return;const wk=weekOf(P),cur=plan()?.id===pid,opts=Object.entries(P.w);
- openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">${esc(P.name)}</p><h3>Escolha os dias</h3><p class="note">Defina o treino de cada dia da semana. Dias sem treino ficam como descanso.</p>
- <div class="drows">${DF.map((d,i)=>`<label class="drow"><span>${d}</span><select name="d${i}"><option value="">Descanso</option>${opts.map(([k,v])=>`<option value="${esc(k)}" ${wk[i]===k?'selected':''}>${esc(v.n)}</option>`).join('')}</select></label>`).join('')}</div>
- <div class="dbtns">${cur?'<button class="sbtn" value="save">Salvar dias</button>':'<button class="sbtn" value="use">Salvar e usar este plano</button><button class="gbtn" value="save">Só salvar os dias</button>'}${pid!=='custom'?'<button class="gbtn" value="reset">Voltar ao padrão</button>':''}</div>`,
+function openDay(pid,di){const P=allPlans().find(x=>x.id===pid);if(!P)return;const wk=weekOf(P),cur=wk[di],custom=Array.isArray(S.settings?.days?.[pid]);
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">${esc(P.name)}</p><h3>${DF[di]}</h3><p class="note">Escolha o treino deste dia.</p>
+ <div class="dpick">${Object.entries(P.w).map(([k,v])=>`<button value="w:${esc(k)}" class="${cur===k?'on':''}">${esc(v.n)}</button>`).join('')}<button value="rest" class="${cur?'':'on'}">Descanso</button></div>
+ ${pid!=='custom'&&custom?'<div class="dbtns"><button class="gbtn" value="reset">Voltar à semana padrão do plano</button></div>':''}`,
  act=>{const days={...(S.settings?.days||{})};
-  if(act==='reset')delete days[pid];else days[pid]=DF.map((_,i)=>dlgf.elements['d'+i].value||null);
-  const o={days};if(act==='use'){o.plan=pid;o.since=TODAY()}setS(o);if(act==='use')location.hash='hoje'})}
+  if(act==='reset')delete days[pid];
+  else{const wk2=weekOf(P).slice();wk2[di]=act.startsWith('w:')?act.slice(2):null;days[pid]=wk2}
+  if(dayHint===pid)dayHint='';setS({days})})}
 let wRows=[];
 function rowHtml(r,i){return`<div class="erow"><input name="en${i}" list="exlib" value="${esc(r[0])}" placeholder="Exercício" aria-label="Exercício ${i+1}" maxlength="60"><input name="es${i}" value="${esc(r[1])}" placeholder="3×10" aria-label="Séries e repetições" maxlength="20"><button type="button" data-rm="${i}" aria-label="Remover exercício">×</button></div>`}
 function readRows(){return wRows.map((_,i)=>[dlgf.elements['en'+i]?.value||'',dlgf.elements['es'+i]?.value||''])}
@@ -606,10 +615,10 @@ $('nextw').onclick=()=>pick(key(add(fromKey(sel),7)));
 $('todayb').onclick=()=>pick(TODAY());
 $('plans').addEventListener('click',e=>{const hw=e.target.closest('[data-hp]');if(hw){const P=allPlans().find(x=>x.id===hw.dataset.hp);if(P?.w[hw.dataset.hw])openHow(P.w[hw.dataset.hw],+hw.dataset.hi);return}
  if(!ready)return;
- const dy=e.target.closest('[data-days]');if(dy){openDays(dy.dataset.days);return}
+ const dy=e.target.closest('[data-dp]');if(dy){openDay(dy.dataset.dp,+dy.dataset.di);return}
  if(e.target.closest('[data-cancel]')){if(!cancelArm){cancelArm=true;renderPlans();setTimeout(()=>{if(cancelArm){cancelArm=false;renderPlans()}},4000);return}cancelArm=false;setS({plan:null});return}
  const b=e.target.closest('button[data-p]');if(!b||b.dataset.p===plan()?.id)return;const P=allPlans().find(x=>x.id===b.dataset.p);
- if(P&&!weekOf(P).some(Boolean)){openDays(P.id);return}
+ if(P&&!weekOf(P).some(Boolean)){dayHint=P.id;renderPlans();return}
  setS({plan:b.dataset.p,since:TODAY()});location.hash='hoje'});
 $('per').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;per=b.dataset.v;renderBody()});
 $('wlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)del('w-'+b.dataset.del)});
