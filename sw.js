@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para abrir mesmo sem internet.
-const CACHE='treino-v13';
-const FILES=['/','/index.html','/moves.js','/manifest.json','/icon-192.png','/icon-512.png'];
+const CACHE='monster-v14';
+const FILES=['/','/index.html','/moves.js','/manifest.json','/icon-192.png','/icon-512.png','/mascote/nivel1.webp','/mascote/nivel2.webp','/mascote/nivel3.webp','/mascote/nivel4.webp','/mascote/nivel5.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{

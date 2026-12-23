@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meu treino</title>
-<meta name="claude:search" content="App de treino de academia em tema escuro, com abas Hoje, Planos, Corpo e Histórico. Planos semanais prontos ou personalizados, escolha do treino ao começar, modo treino com séries, carga e cronômetro de descanso, e tela de comemoração no check-in. Também registra peso, meta, medidas e mostra o histórico em calendário mensal.">
+<title>Monster Gym</title>
+<meta name="claude:search" content="Monster Gym: app de treino de academia com um mascote monstro que fica mais forte quando você treina e perde músculo quando fica dias sem treinar. App de treino de academia em tema escuro, com abas Hoje, Planos, Corpo e Histórico. Planos semanais prontos ou personalizados, escolha do treino ao começar, modo treino com séries, carga e cronômetro de descanso, e tela de comemoração no check-in. Também registra peso, meta, medidas e mostra o histórico em calendário mensal.">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#121417">
 <link rel="icon" href="/icon-192.png">
@@ -87,12 +87,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .top{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font:800 25px "Barlow Condensed",sans-serif}
-.logo svg{width:28px;height:28px}
+.logo img{width:34px;height:34px;border-radius:9px;display:block}
 #hdate{font-size:14px;color:var(--mut)}
 .hr{display:flex;align-items:center;gap:10px}
 </style>
 <header class="top"><div class="wrap">
-  <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/><rect x="7" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="11" y="14.5" width="10" height="3" fill="#f1efe9"/><rect x="21" y="7" width="4" height="18" rx="1.5" fill="#f1efe9"/><rect x="25" y="10" width="5" height="12" rx="1.5" fill="#ff5a33"/></svg>Meu treino</span>
+  <span class="logo"><img src="icon-192.png" alt="" width="34" height="34">Monster Gym</span>
   <span class="hr"><span id="hdate"></span><button type="button" class="ib" id="gear" aria-label="Ajustes e backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
 </div></header>
 
@@ -104,6 +104,19 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .wk .ok{background:var(--acc);color:var(--dark)}.wk .rd{background:var(--supbg);color:#cfe0f3}
 .wk .miss{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
 .wk .sel{outline:2px solid var(--ink);outline-offset:2px}
+.mon{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:12px 16px 12px 8px;border:0;border-radius:18px;background:radial-gradient(circle at 18% 60%,#3a1a0e 0,#1d2126 58%);text-align:left;color:var(--ink);position:relative;overflow:hidden}
+.mon img{width:118px;height:150px;margin:-6px -8px -6px -4px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 10px #0008)}
+.mon .mt{flex:1;display:grid;gap:4px}
+.mon small{font-size:12px;font-weight:700;color:var(--acc2);letter-spacing:.02em}
+.mon b{font:800 28px/1 "Barlow Condensed",sans-serif}
+.mon .mb{height:10px;border-radius:5px;background:#2b2f35;overflow:hidden}.mon .mb i{display:block;height:100%;background:linear-gradient(90deg,#ff5a33,#ffa64d);border-radius:5px}
+.mon p{margin:0;font-size:13px;color:var(--mut);line-height:1.35}.mon p.warn2{color:#ffb199;font-weight:600}.mon p.good{color:#8fdcae;font-weight:600}
+.mon .ch{position:absolute;right:12px;top:12px;font-size:12px;color:var(--dim)}
+.mlv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.mlv div{background:var(--card);border-radius:12px;padding:6px 2px 8px;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
+.mlv img{width:100%;height:84px;object-fit:contain;display:block}
+.mlv .on{outline:2px solid var(--acc);color:var(--ink)}.mlv .lk img{filter:brightness(.35) grayscale(1)}
+.rules{margin:14px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--mut)}.rules b{color:var(--ink)}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
 .stt{border-radius:16px;padding:14px 14px 12px;background:var(--card);display:grid;gap:4px;align-content:start}
 .stt.hot{background:var(--accbg)}
@@ -143,6 +156,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 </style>
 <section class="view" id="v-hoje"><div class="wrap" id="hoje-main">
   <div class="wk" id="wk"></div>
+  <button type="button" class="mon" id="mon" aria-label="Ver os níveis do seu monstro"></button>
   <div class="chips" id="chips"></div>
   <article class="wcard" id="wcard" aria-live="polite"><p class="sub">Carregando…</p></article>
   <div class="acts" id="acts"></div>
@@ -321,8 +335,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 .timer>div{flex:1}.timer b{display:block}.timer small{font-size:13px;color:var(--mut)}
 .timer .btnW{padding:0 14px}
 #fin .wrap{padding-top:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-.badge{position:relative;height:220px;display:grid;place-items:center}
+.badge{position:relative;height:230px;display:grid;place-items:center}
 .badge>svg{position:absolute;inset:0;width:100%;height:100%}
+.badge .finm{height:210px;position:relative;filter:drop-shadow(0 10px 18px #000a);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.badge:has(.finm){display:flex;justify-content:center;align-items:center;gap:6px}.badge .gain{position:relative;align-self:center;margin-top:-40px;white-space:nowrap;box-shadow:0 6px 16px #0008;background:var(--acc);color:#fff;font:800 22px "Barlow Condensed",sans-serif;padding:6px 12px;border-radius:999px;transform:rotate(-6deg)}
+.lvup{text-align:center;margin:0 0 6px;font:800 22px "Barlow Condensed",sans-serif;color:#ffcf8a}
 .badge .c{width:140px;height:140px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 14px var(--accbg);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.4)}}
 #fin h1{text-align:center;font-size:clamp(34px,10vw,44px)}
@@ -538,6 +555,37 @@ function stats(extra){const p=plan(),isT=k=>trained(S.c[k])||k===extra||actsOn(k
  const ws=Object.keys(S.w).sort(),lw=ws.length?S.w[ws[ws.length-1]].kg:null;
  return{wk,target,streak:st,best,total,lw}}
 
+/* ---------- Mascote ---------- */
+const MLV=[[0,'Magrelo'],[20,'Esforçado'],[40,'Forte'],[60,'Brutal'],[80,'Monstro']];
+const GAIN_GYM=5,GAIN_ACT=3,LOSS=5,GRACE=2;
+const lvOf=v=>{let i=0;MLV.forEach((x,j)=>{if(v>=x[0])i=j});return i};
+const mImg=i=>'mascote/nivel'+(i+1)+'.webp';
+function monster(extra){const t=TODAY(),isT=k=>trained(S.c[k])||k===extra,isA=k=>actsOn(k).length>0;
+ const ks=[...Object.keys(S.c),...S.a.map(a=>a.date)].concat(extra?[extra]:[]).filter(k=>k<=t).sort();
+ let v=30,miss=0,todayGain=0;if(!ks.length)return{v,lv:lvOf(v),miss:0,todayGain:0,fresh:true};
+ for(let d=fromKey(ks[0]);;d=add(d,1)){const k=key(d);if(k>t)break;const c=S.c[k];
+  if(isT(k)||isA(k)){const g=isT(k)?GAIN_GYM:GAIN_ACT;v=Math.min(100,v+g);miss=0;if(k===t)todayGain=g}
+  else if(c&&c.done){}
+  else if(plan()&&k>=since()&&!sched(k)){}
+  else if(k!==t){miss++;if(miss>GRACE)v=Math.max(0,v-LOSS)}}
+ return{v,lv:lvOf(v),miss,todayGain}}
+function renderMon(){const m=monster(),nx=MLV[m.lv+1],base=MLV[m.lv][0],pc=nx?Math.round((m.v-base)/(nx[0]-base)*100):100;
+ let msg,cls='';
+ const top=m.v>=100;
+ if(m.todayGain){msg=top?'Treino de hoje feito: força máxima mantida. Monstro!':'Treino de hoje feito: +'+m.todayGain+' de força.';cls='good'}
+ else if(m.miss>GRACE){msg=m.miss+' dias sem treinar: ele está perdendo músculo! Treine hoje para recuperar.';cls='warn2'}
+ else if(m.miss===GRACE){msg='Amanhã ele começa a perder músculo. Bora treinar!';cls='warn2'}
+ else if(m.fresh)msg='Treine para ele ganhar força e crescer.';
+ else if(top)msg='Força máxima! Continue treinando para manter o seu monstro no topo.';
+ else if(m.lv===MLV.length-1)msg='Ele já é um Monstro! Treine para chegar aos 100 e manter.';
+ else msg='Treine hoje para ele ficar mais forte.';
+ $('mon').innerHTML=`<img src="${mImg(m.lv)}" alt="Mascote no nível ${MLV[m.lv][1]}"><span class="mt"><small>SEU MONSTRO · NÍVEL ${m.lv+1}</small><b>${MLV[m.lv][1]}</b><span class="mb"><i style="width:${Math.max(4,pc)}%"></i></span><p class="${cls}">${msg}</p></span><span class="ch">${m.v}/100</span>`}
+function openMon(){const m=monster();
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Seu monstro</p><h3>${MLV[m.lv][1]} · ${m.v}/100</h3>
+ <div class="mlv">${MLV.map((x,i)=>`<div class="${i===m.lv?'on':''} ${i>m.lv?'lk':''}"><img src="${mImg(i)}" alt="">${i+1}. ${x[1]}<br><span style="font-weight:500">${x[0]}+</span></div>`).join('')}</div>
+ <ul class="rules"><li><b>+${GAIN_GYM} de força</b> a cada treino concluído</li><li><b>+${GAIN_ACT}</b> a cada atividade (corrida, bike…)</li><li>Descanso do plano não tira força</li><li>Depois de <b>${GRACE} dias</b> sem treinar, ele perde <b>${LOSS} por dia</b></li></ul>`,()=>{})}
+$('mon').onclick=()=>{if(ready)openMon()};
+
 /* ---------- Hoje ---------- */
 const GOALN=['Ganhar massa','Emagrecer','Condicionamento','Saúde e bem-estar'];
 function wantDir(){const g=S.profile?.onb?.goal;if(g==='Ganhar massa')return 1;if(g==='Emagrecer')return-1;
@@ -554,6 +602,7 @@ function renderHoje(){const t=TODAY(),now=new Date();
   return`<button type="button" class="${cls}" data-k="${k}" aria-label="${DF[i]}, ${d.getDate()}${s==='ok'?', treinou':s==='rd'?', descanso':''}" aria-pressed="${k===sel}"><small>${k===t?'Hoje':n[0]}</small><b>${d.getDate()}</b></button>`}).join('');
  const st=stats();
  const tg=st.target||0,left=Math.max(0,tg-st.wk);
+ renderMon();
  $('chips').innerHTML=`<div class="stt hot" role="group" aria-label="Sequência"><div class="v">${IC.flame}${st.streak}</div><div class="l">${st.streak===1?'dia seguido':'dias seguidos'}</div><div class="s">${st.best>st.streak?'Recorde: '+st.best+' dias':st.streak?'Seu recorde!':'Treine hoje para começar'}</div></div>
  <div class="stt ${tg&&!left?'done':''}" role="group" aria-label="Treinos na semana"><div class="v">${st.wk}<small>${tg?'/ '+tg:''}</small></div><div class="l">treinos na semana</div>${tg?`<div class="segs" aria-hidden="true">${Array.from({length:tg},(_,i)=>`<i class="${i<st.wk?'on':''}"></i>`).join('')}</div><div class="s">${left?'Faltam '+left+(left===1?' treino':' treinos'):'Meta da semana batida!'}</div>`:'<div class="s">Escolha um plano para ter uma meta</div>'}</div>`+weightTile();
  renderCard()}
@@ -677,8 +726,9 @@ function openFin(){if(!T)return;saveNow();const c=S.c[T.k],W=curW();
  let pr=null;for(const e of log){const mx=Math.max(...e.s.map(x=>x.k));const old=prFor(e.n,T.k);if(mx>0&&old>0&&mx>old&&(!pr||mx-old>pr.d))pr={n:e.n,kg:mx,d:mx-old}}
  F={k:T.k,W,log,vol:Math.round(vol),ns,dur:c.done&&c.dur?c.dur:dur,pr,eff:c.effort||'',note:c.note||''};
  renderFin();$('fin').classList.add('on');$('fin').scrollTop=0}
-function renderFin(){const st=stats(F.k),MS=[5,10,25,50,100,200,500],nx=MS.find(x=>x>st.total)||1000,hit=MS.includes(st.total),prev=[...MS].reverse().find(x=>x<=st.total)||0;
- $('finb').innerHTML=`<div class="badge"><svg viewBox="0 0 350 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="40" y="40" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(30 45 42)"/><rect x="290" y="56" width="12" height="5" rx="2" fill="#86acd6" transform="rotate(-25 296 58)"/><rect x="70" y="165" width="9" height="5" rx="2" fill="#f1efe9" transform="rotate(60 74 167)"/><rect x="270" y="170" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(-50 275 172)"/><circle cx="96" cy="66" r="4" fill="#e8a93a"/><circle cx="258" cy="118" r="4" fill="#ff5a33"/><circle cx="62" cy="114" r="3" fill="#86acd6"/><circle cx="300" cy="136" r="3" fill="#f1efe9"/><rect x="230" y="28" width="8" height="4" rx="2" fill="#e8a93a" transform="rotate(15 234 30)"/><rect x="120" y="190" width="8" height="4" rx="2" fill="#86acd6" transform="rotate(-20 124 192)"/></svg><div class="c"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div></div>
+function renderFin(){const m0=monster(),m1=monster(F.k),up=m1.lv>m0.lv,st=stats(F.k),MS=[5,10,25,50,100,200,500],nx=MS.find(x=>x>st.total)||1000,hit=MS.includes(st.total),prev=[...MS].reverse().find(x=>x<=st.total)||0;
+ $('finb').innerHTML=`<div class="badge"><svg viewBox="0 0 350 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="40" y="40" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(30 45 42)"/><rect x="290" y="56" width="12" height="5" rx="2" fill="#86acd6" transform="rotate(-25 296 58)"/><rect x="60" y="165" width="9" height="5" rx="2" fill="#f1efe9" transform="rotate(60 64 167)"/><rect x="280" y="170" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(-50 285 172)"/><circle cx="86" cy="76" r="4" fill="#e8a93a"/><circle cx="268" cy="118" r="4" fill="#ff5a33"/><circle cx="52" cy="124" r="3" fill="#86acd6"/><circle cx="300" cy="146" r="3" fill="#f1efe9"/></svg><img class="finm" src="${mImg(m1.lv)}" alt="Mascote"><span class="gain">${m1.v-m0.v>0?'+'+(m1.v-m0.v)+' força':m1.v>=100?'Força máxima!':'+'+GAIN_GYM+' força'}</span></div>
+ ${up?`<p class="lvup">Subiu para o nível ${m1.lv+1}: ${MLV[m1.lv][1]}!</p>`:''}
  <h1 id="fintitle">Treino concluído!</h1><p class="sub">${esc([F.W.n,F.dur?F.dur+' min':'',F.ns+' séries',F.vol?fmt(F.vol,0)+' kg levantados':''].filter(Boolean).join(' · '))}</p>
  <div class="g2"><div class="hot"><b style="color:var(--acc2)">${IC.flame.replace('<svg','<svg width="22" height="22"')}${st.streak}</b><span>${st.streak===1?'dia seguido':'dias seguidos'}</span></div>
  ${F.pr?`<div><b><span style="color:#e8a93a;display:flex">${IC.trophy.replace('<svg','<svg width="22" height="22"')}</span>${fmt(F.pr.kg)} kg</b><span>recorde em ${esc(F.pr.n)}</span></div>`:`<div><b>${st.total}</b><span>treinos no total</span></div>`}</div>
@@ -892,9 +942,9 @@ const needOnb=()=>ready&&!obDone&&!DOCS.settings&&!DOCS.profile?.onb&&!Object.ke
 function recPlan(){const d=OB.days;return d<=3?'fb':d===4?'ul':d===5?'abcde':OB.level==='Iniciante'?'abcde':'ppl'}
 function renderOnb(){const s=OB.s,dots=`<div class="odots" aria-label="Passo ${Math.min(s+1,3)} de 3">${[0,1,2].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
  const hd=`<div class="ohd">${dots}<button type="button" class="lnk" data-ob="skip">Pular</button></div>`;
- const art=`<div class="oart"><svg width="200" height="130" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="65" r="60" fill="#1d2126"/><rect x="34" y="52" width="16" height="26" rx="4" fill="#ff5a33"/><rect x="50" y="44" width="12" height="42" rx="4" fill="#f1efe9"/><rect x="62" y="61" width="76" height="8" rx="2" fill="#f1efe9"/><rect x="138" y="44" width="12" height="42" rx="4" fill="#f1efe9"/><rect x="150" y="52" width="16" height="26" rx="4" fill="#ff5a33"/></svg></div>`;
+ const art=`<div class="oart"><img src="${mImg(2)}" alt="Mascote do Monster Gym" style="height:150px"></div>`;
  let b='';
- if(s===0)b=`${art}<p class="eb">Pergunta 1 de 3</p><h1 id="onbt">Qual é o seu objetivo?</h1><p class="sub">Com 3 respostas a gente sugere o plano certo para você.</p><div class="opts" role="radiogroup" aria-label="Objetivo">${GOALS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.goal===g[0]}" data-goal="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
+ if(s===0)b=`${art}<p class="eb">Pergunta 1 de 3</p><h1 id="onbt">Qual é o seu objetivo?</h1><p class="sub">Este é o seu monstro: ele fica mais forte a cada treino e perde músculo se você parar. Com 3 respostas a gente sugere o plano certo.</p><div class="opts" role="radiogroup" aria-label="Objetivo">${GOALS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.goal===g[0]}" data-goal="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
  else if(s===1)b=`${art}<p class="eb">Pergunta 2 de 3</p><h1 id="onbt">Quantos dias por semana você pode treinar?</h1><div class="dgrid" role="radiogroup" aria-label="Dias por semana">${[2,3,4,5,6].map(n=>`<button type="button" role="radio" aria-checked="${OB.days===n}" data-days="${n}">${n}</button>`).join('')}</div>`;
  else if(s===2)b=`${art}<p class="eb">Pergunta 3 de 3</p><h1 id="onbt">Qual é o seu nível?</h1><div class="opts" role="radiogroup" aria-label="Nível">${LEVELS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.level===g[0]}" data-level="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
  else{const P=PB(recPlan());b=`${art}<p class="eb">Pronto!</p><h1 id="onbt">Seu plano sugerido</h1><div class="rec"><h2>${esc(P.name)}</h2><p class="sub" style="margin:0">${esc(P.level)} · ${P.week.filter(Boolean).length} dias por semana. Combina com ${OB.days} dias de treino e foco em ${OB.goal.toLowerCase()}.</p><div class="mini">${P.week.map((w,i)=>`<button type="button" class="${w?'t':''}" tabindex="-1" aria-hidden="true">${DS[i][0]}<span>${w?esc(P.w[w].s):'—'}</span></button>`).join('')}</div></div><p class="note" style="margin-top:12px">Você pode trocar os dias ou o plano depois, na aba Planos.</p>`}
@@ -962,9 +1012,9 @@ function importDocs(obj){const d=obj&&typeof obj==='object'?(obj.docs||obj):null
  for(const[id,v]of Object.entries(d)){if(!OKID.test(id)||!v||typeof v!=='object'||Array.isArray(v))continue;DOCS[id]=v;n++;if(col){const vv=v;chains[id]=(chains[id]||Promise.resolve()).then(()=>col.doc(id).set(vv)).catch(()=>setSync('Falha ao salvar parte do backup'))}}
  if(!col)saveLocal();derive();render();return n}
 function icsFor(time){const p=plan(),D=['MO','TU','WE','TH','FR','SA','SU'],by=weekOf(p).map((w,i)=>w?D[i]:null).filter(Boolean),[h,m]=time.split(':'),d=new Date();
- return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Meu treino//PT','BEGIN:VEVENT','UID:treino-'+Date.now()+'@meu-treino','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(h)+p2(m)+'00','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+by.join(','),'SUMMARY:Treino ('+p.name+')','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Hora do treino','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Monster Gym//PT','BEGIN:VEVENT','UID:treino-'+Date.now()+'@monster-gym','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(h)+p2(m)+'00','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+by.join(','),'SUMMARY:Treino ('+p.name+')','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Hora do treino','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function openSettings(){const r=+S.profile?.rest||REST,hv=S.profile?.restHeavy!==false,p=plan(),ic=inClaude();
- openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Meu treino</p><h3>Ajustes</h3>
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Monster Gym</p><h3>Ajustes</h3>
  <p class="lbl">Personagem das animações</p><div class="chsel" id="chsel">${['f','m'].map(g=>`<button type="button" data-ch="${g}" aria-pressed="${CHR().g===g}"><svg class="fig" viewBox="0 -12 200 172" aria-hidden="true">${MOVES.frame3('squat',.6,g,CHR().sk)}</svg><span>${g==='f'?'Feminino':'Masculino'}</span></button>`).join('')}</div>
  <div class="tones" id="tones" role="radiogroup" aria-label="Tom de pele">${[['#ecc4a1','Claro'],['#c68a63','Médio'],['#8a5639','Escuro']].map(([c,l],i)=>`<button type="button" role="radio" data-sk="${i}" aria-checked="${CHR().sk===i||(CHR().sk==null&&i===(CHR().g==='m'?0:1))}" aria-label="Tom de pele ${l}" style="background:${c}"></button>`).join('')}<span class="note" style="margin:0">Tom de pele</span></div>
  <hr class="sep"><p class="lbl">Descanso entre séries</p><div class="seg3" id="rsel">${[60,90,120,180].map(v=>`<button type="button" data-rest="${v}" aria-pressed="${r===v}">${v<120?v+' s':v/60+' min'}</button>`).join('')}</div>
@@ -981,11 +1031,11 @@ function openSettings(){const r=+S.profile?.rest||REST,hv=S.profile?.restHeavy!=
   if(ic){$('bout').innerHTML='<p class="note" style="margin-top:12px">Aqui no Claude o arquivo da agenda não pode ser baixado. Abra o app pelo site para usar o lembrete.</p>'}
   else if(download('lembrete-treino.ics',txt,'text/calendar'))$('bout').innerHTML='<p class="note" style="margin-top:12px">Arquivo baixado. Abra-o para adicionar os lembretes à sua agenda.</p>'};
  $('bexp').onclick=()=>{const txt=JSON.stringify({app:'meu-treino',v:1,at:new Date().toISOString(),docs:DOCS});
-  if(!ic&&download('meu-treino-backup-'+TODAY()+'.json',txt,'application/json')){$('bout').innerHTML='<p class="note" style="margin-top:12px">Backup baixado.</p>';return}
+  if(!ic&&download('monster-gym-backup-'+TODAY()+'.json',txt,'application/json')){$('bout').innerHTML='<p class="note" style="margin-top:12px">Backup baixado.</p>';return}
   $('bout').innerHTML=`<p class="note" style="margin-top:12px">Copie o texto abaixo e guarde num lugar seguro (notas, e-mail…).</p><textarea readonly id="btxt" aria-label="Backup">${esc(txt)}</textarea><button type="button" class="gbtn" id="bcopy" style="margin-top:8px">Copiar</button>`;
   $('bcopy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('bcopy').textContent='Copiado!'}catch(e){$('btxt').select()}}};
  $('bimp').onchange=async e=>{const f=e.target.files[0];if(!f)return;let n=-1;try{n=importDocs(JSON.parse(await f.text()))}catch(err){}
-  $('bout').innerHTML=`<p class="note" style="margin-top:12px">${n>0?'Backup importado: '+n+' registros.':'Esse arquivo não é um backup válido do Meu treino.'}</p>`};
+  $('bout').innerHTML=`<p class="note" style="margin-top:12px">${n>0?'Backup importado: '+n+' registros.':'Esse arquivo não é um backup válido do Monster Gym.'}</p>`};
  if(ic)$('bout').insertAdjacentHTML('beforebegin','<details style="margin-top:10px"><summary class="note" style="cursor:pointer">Colar backup em texto</summary><textarea id="bpaste" aria-label="Colar backup"></textarea><button type="button" class="gbtn" id="bpbtn" style="margin-top:8px">Importar texto</button></details>');
  if(ic)$('bpbtn').onclick=()=>{let n=-1;try{n=importDocs(JSON.parse($('bpaste').value))}catch(e){}$('bout').innerHTML=`<p class="note" style="margin-top:12px">${n>0?'Backup importado: '+n+' registros.':'Texto inválido.'}</p>`}}
 $('gear').onclick=()=>{if(ready)openSettings()};
@@ -1010,7 +1060,7 @@ async function shareWorkout(c,streak){const st=streak??stats().streak;
  g.fillStyle='#ff5a33';g.beginPath();g.arc(W-120,180,320,0,7);g.globalAlpha=.08;g.fill();g.globalAlpha=1;
  const bar=(x,y,w,h,c)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,8):g.rect(x,y,w,h);g.fill()};
  bar(90,104,22,52,'#ff5a33');bar(112,92,18,76,'#f1efe9');bar(130,124,44,12,'#f1efe9');bar(174,92,18,76,'#f1efe9');bar(192,104,22,52,'#ff5a33');
- g.fillStyle='#f1efe9';g.font=`800 64px ${F1}`;g.fillText('Meu treino',240,152);
+ g.fillStyle='#f1efe9';g.font=`800 64px ${F1}`;g.fillText('Monster Gym',240,152);
  const d=fromKey(c.date);g.fillStyle='#ff8a6b';g.font=`700 40px ${F2}`;g.fillText('Treino concluído · '+DF[wd(d)]+', '+d.getDate()+' de '+MES[d.getMonth()],90,320);
  g.fillStyle='#f1efe9';let fs=150;g.font=`800 ${fs}px ${F1}`;const nm=c.wn||wName(c);while(g.measureText(nm).width>W-180&&fs>70){fs-=8;g.font=`800 ${fs}px ${F1}`}g.fillText(nm,90,320+fs+10);
  const Y0=600,boxes=[[c.dur?c.dur+'':'—','minutos'],[c.nsets?c.nsets+'':'—','séries'],[c.vol?fmt(c.vol,0):'—','kg levantados']];
@@ -1021,12 +1071,12 @@ async function shareWorkout(c,streak){const st=streak??stats().streak;
  let yy=Y0+(c.pr&&c.pr.n?650:480);const exs=(Array.isArray(c.log)&&c.log.length?c.log.map(e=>e.n+' · '+e.s.length+(e.s.length===1?' série':' séries')):(PB(c.plan)?.w[c.workout]?.ex||[]).map(e=>e[0]+' · '+e[1]));
  if(exs.length){g.fillStyle='#a9adb4';g.font=`700 30px ${F2}`;g.fillText('EXERCÍCIOS',90,yy);yy+=52;g.font=`600 36px ${F2}`;g.fillStyle='#f1efe9';
   for(const t of exs){if(yy>H-130)break;let tx=t;while(g.measureText(tx).width>900&&tx.length>4)tx=tx.slice(0,-2);g.fillText(tx,90,yy);yy+=52}}
- g.fillStyle='#868b93';g.font=`600 30px ${F2}`;g.fillText('Feito com o app Meu treino',90,H-70);
- const url=cv.toDataURL('image/png');let file=null;try{const b=await new Promise(r=>cv.toBlob(r,'image/png'));file=new File([b],'meu-treino.png',{type:'image/png'})}catch(e){}
+ g.fillStyle='#868b93';g.font=`600 30px ${F2}`;g.fillText('Feito com o Monster Gym',90,H-70);
+ const url=cv.toDataURL('image/png');let file=null;try{const b=await new Promise(r=>cv.toBlob(r,'image/png'));file=new File([b],'monster-gym.png',{type:'image/png'})}catch(e){}
  const canShare=file&&navigator.canShare?.({files:[file]});
  openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Compartilhar</p><h3>Seu treino</h3><img id="shimg" src="${url}" alt="Imagem do treino para compartilhar"><div class="dbtns">${canShare?'<button type="button" class="btn" id="shgo">Compartilhar</button>':''}${inClaude()?'<p class="note">Aqui no Claude, segure a imagem para salvar. No app pelo site dá para compartilhar direto.</p>':'<button type="button" class="gbtn" id="shdl">Baixar imagem</button>'}</div>`,()=>{});
- if(canShare)$('shgo').onclick=async()=>{try{await navigator.share({files:[file],title:'Meu treino'})}catch(e){}};
- if(!inClaude())$('shdl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='meu-treino-'+c.date+'.png';document.body.appendChild(a);a.click();a.remove()}}
+ if(canShare)$('shgo').onclick=async()=>{try{await navigator.share({files:[file],title:'Monster Gym'})}catch(e){}};
+ if(!inClaude())$('shdl').onclick=()=>{const a=document.createElement('a');a.href=url;a.download='monster-gym-'+c.date+'.png';document.body.appendChild(a);a.click();a.remove()}}
 
 /* ---------- Biblioteca ---------- */
 let libQ='';
@@ -1042,11 +1092,11 @@ $('plist').addEventListener('click',e=>{const b=e.target.closest('[data-lib]');i
 function render(){renderHoje();renderPlanos();renderCorpo();renderHist();
  if(T){updClock()}
  if(needOnb()&&!$('onb').classList.contains('on')){renderOnb();$('onb').classList.add('on');document.body.classList.add('lock')}}
-const VIEWS={hoje:'Meu treino',planos:'Planos',corpo:'Corpo',historico:'Histórico'};
+const VIEWS={hoje:'Monster Gym',planos:'Planos',corpo:'Corpo',historico:'Histórico'};
 function route(){let v=location.hash.slice(1);if(!(v in VIEWS))v='hoje';
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- document.title=v==='hoje'?'Meu treino':VIEWS[v]+' · Meu treino';scrollTo(0,0);if(v==='corpo')requestAnimationFrame(drawChart)}
+ document.title=v==='hoje'?'Monster Gym':VIEWS[v]+' · Monster Gym';scrollTo(0,0);if(v==='corpo')requestAnimationFrame(drawChart)}
 addEventListener('hashchange',route);route();
 ro.observe(document.body);
 render();loadPhotos();
