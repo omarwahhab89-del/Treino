@@ -855,11 +855,12 @@ function openWorkout(k,pw){const W=pw?PB(pw.pid)?.w[pw.wk]:k?CUSTOM()[k]:null;if
  if(ed)$('resw').onclick=()=>{const E={...(DOCS.edits||{})},o={...(E[pw.pid]||{})};delete o[pw.wk];E[pw.pid]=o;put('edits',E);dlg.close()};
  if(W&&!pw)$('delw').onclick=e=>{if(!delArm){delArm=true;e.target.textContent='Toque de novo para apagar';return}const w={...CUSTOM()};delete w[k];put('custom',{w});dlg.close()}}
 const GRP=[['Peito',['Supino reto','Supino inclinado','Supino inclinado com halteres','Crucifixo','Crossover','Flexão de braço']],
- ['Costas',['Puxada frontal','Puxada triângulo','Barra fixa','Pulldown','Remada curvada','Remada unilateral','Remada baixa','Face pull','Levantamento terra']],
- ['Pernas e glúteos',['Agachamento livre','Agachamento búlgaro','Afundo','Leg press','Cadeira extensora','Cadeira flexora','Mesa flexora','Stiff','Levantamento terra romeno','Elevação pélvica','Panturrilha em pé','Panturrilha sentado']],
+ ['Costas',['Puxada frontal','Puxada triângulo','Barra fixa','Pulldown','Remada curvada','Remada curvada com halteres','Remada unilateral','Remada baixa','Face pull','Levantamento terra']],
+ ['Pernas e glúteos',['Agachamento livre','Agachamento peso corporal','Agachamento sumô','Agachamento búlgaro','Afundo','Leg press','Cadeira extensora','Cadeira flexora','Mesa flexora','Stiff','Levantamento terra romeno','Elevação pélvica','Elevação pélvica no chão','Cadeira abdutora','Coice na polia','Panturrilha em pé','Panturrilha sentado']],
  ['Ombros',['Desenvolvimento militar','Desenvolvimento com halteres','Elevação lateral','Elevação frontal','Crucifixo inverso','Encolhimento']],
  ['Braços',['Rosca direta','Rosca martelo','Rosca concentrada','Tríceps corda','Tríceps testa','Mergulho no banco']],
- ['Abdômen',['Prancha','Abdominal crunch']]];
+ ['Abdômen',['Prancha','Abdominal crunch','Escalador']],
+ ['Cardio e funcional',['Polichinelo','Burpee','Esteira','Bicicleta ergométrica']]];
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let pickRow=-1,pickMode='edit';
 const GROUP_OF={};
