@@ -41,7 +41,11 @@ const SC={
  thrust:`<rect class="eq" x="22" y="108" width="40" height="8" rx="2"/><path class="eql" d="M30 116V150M54 116V150"/>`,
  bulg:bench(28,44,110),
  calfseat:`<rect class="eq" x="60" y="115" width="40" height="7" rx="2"/><path class="eql" d="M80 122V150M124 150V143"/>`,
- calf:`<rect class="eq" x="96" y="148" width="26" height="4" rx="1"/>`
+ calf:`<rect class="eq" x="96" y="148" width="26" height="4" rx="1"/>`,
+ abd:`<rect class="eq" x="72" y="96" width="56" height="10" rx="4"/><rect class="eq" x="64" y="110" width="72" height="8" rx="3"/><path class="eql" d="M100 118V150M84 150h32"/>`,
+ kick:`<path class="eql" d="M150 150V30M144 62h12"/><circle class="eq" cx="150" cy="146" r="4"/>`,
+ tread:`<rect class="eq" x="40" y="147" width="128" height="6" rx="3"/><path class="eql" d="M160 147L150 56M140 56h20"/>`,
+ bike:`<circle class="eql" cx="128" cy="132" r="15" fill="none"/><path class="eql" d="M92 106L104 136L128 132L140 84M84 104h18M134 84h12M104 136L110 128"/>`
 };
 /* --- movimentos --- */
 const M={
@@ -122,6 +126,30 @@ const M={
  crunch:{sc:'mat',w:[],A:{p:[94,141],t:180,f:[128,147],hr:[6,-8]},B:{p:[94,141],t:214,f:[128,147],hr:[6,-8]},
   c:['Deitado, joelhos flexionados, mãos atrás da cabeça.','Suba só as escápulas, contraindo o abdômen.','Desça devagar sem relaxar totalmente.']}
 };
+Object.assign(M,{
+ airsquat:{sc:'',w:[],A:{p:[100,89],t:-88,f:[100,148],ua:-4,fa:-4},B:{p:[80,121],t:-56,f:[100,148],ua:-14,fa:-12},
+  c:['Pés na largura dos ombros, braços à frente.','Desça levando o quadril para trás, como se fosse sentar.','Suba empurrando o chão, sem tirar os calcanhares.']},
+ rowdb:{sc:'',w:['db','W'],A:{p:[86,100],t:-22,f:[100,148],h:[124,132]},B:{p:[86,100],t:-22,f:[100,148],h:[106,104]},
+  c:['Um halter em cada mão, tronco inclinado ~45°.','Puxe os halteres em direção ao quadril.','Junte as escápulas e desça controlando.']},
+ sumo:{v:'front',sc:'',w:['db','W'],A:{p:[100,89],ax:24,kx:16,ky:30,ua:96,fa:84},B:{p:[100,113],ax:24,kx:27,ky:17,ua:96,fa:84},
+  c:['Pés bem afastados, pontas viradas para fora.','Desça com o tronco ereto, joelhos abrindo na direção dos pés.','Suba contraindo glúteos e parte interna da coxa.']},
+ abd:{v:'front',sc:'abd',w:[],A:{p:[100,112],ax:9,kx:8,ky:9,ua:104,fa:80},B:{p:[100,112],ax:23,kx:24,ky:9,ua:104,fa:80},
+  c:['Sentado, costas apoiadas, almofadas por fora dos joelhos.','Abra as pernas empurrando as almofadas para fora.','Segure 1 segundo e volte devagar.']},
+ jack:{v:'front',sc:'',w:[],A:{p:[100,89],ax:8,kx:7,ua:84,fa:88},B:{p:[100,86],ax:24,kx:16,ua:-116,fa:-104},
+  c:['Em pé, pés juntos e braços ao lado do corpo.','Salte abrindo as pernas e levando os braços acima da cabeça.','Salte de volta à posição inicial, em ritmo constante.']},
+ kick:{sc:'kick',w:[],A:{p:[104,89],t:-80,f:[106,148],f2:[100,146],h:[148,66]},B:{p:[104,89],t:-74,f:[106,148],f2:[50,112],h:[148,66]},
+  c:['Tornozeleira presa na polia baixa, mãos apoiadas na máquina.','Leve a perna para trás e para cima, contraindo o glúteo.','Volte devagar, sem arquear a lombar.']},
+ burpee:{sc:'',w:[],A:{p:[98,120],t:-46,f:[106,148],toe:[118,150],h:[128,147]},B:{p:[86,121],t:-26,f:[28,141],toe:[33,150],h:[124,148]},
+  c:['Agache e apoie as mãos no chão.','Jogue as pernas para trás até a posição de prancha.','Volte as pernas, levante e dê um pequeno salto.']},
+ climber:{sc:'mat',w:[],A:{p:[86,121],t:-26,f:[28,141],toe:[33,150],f2:[30,143],h:[124,148]},B:{p:[86,119],t:-26,f:[74,140],toe:[84,148],f2:[30,143],h:[124,148]},
+  c:['Posição de prancha alta, mãos abaixo dos ombros.','Leve um joelho em direção ao peito, depois troque de perna.','Mantenha o quadril baixo e o ritmo rápido.']},
+ tread:{sc:'tread',w:[],A:{p:[100,86],t:-88,f:[116,146],f2:[84,146],ua:66,fa:50},B:{p:[100,86],t:-88,f:[84,146],f2:[116,146],ua:112,fa:96},
+  c:['Comece devagar e aumente a velocidade aos poucos.','Passos naturais, postura ereta, sem segurar no painel.','Para mais intensidade, use inclinação.']},
+ bike:{sc:'bike',w:[],A:{p:[92,102],t:-66,f:[118,136],f2:[100,132],h:[140,86]},B:{p:[92,102],t:-66,f:[100,132],f2:[118,136],h:[140,86]},
+  c:['Ajuste o banco: joelho quase estendido embaixo.','Pedale em ritmo constante, tronco estável.','Varie a carga para fazer intervalos.']},
+ bridge:{sc:'mat',w:[],A:{p:[100,139],t:180,f:[132,147],h:[98,145]},B:{p:[100,121],t:161,f:[132,147],h:[98,145]},
+  c:['Deitado de costas, joelhos flexionados, pés no chão.','Suba o quadril até alinhar com joelhos e ombros.','Contraia o glúteo no topo e desça devagar.']}
+});
 /* --- exercício → movimento + aparelho --- */
 const EX={
  'Agachamento livre':['squat','Barra livre no rack (gaiola)'],
@@ -164,7 +192,18 @@ const EX={
  'Rosca concentrada':['conc','Halter + banco'],
  'Mergulho no banco':['dip','Banco reto'],
  'Face pull':['face','Polia na altura do rosto com corda'],
- 'Puxada triângulo':['pulldown','Pulley alto com triângulo']
+ 'Puxada triângulo':['pulldown','Pulley alto com triângulo'],
+ 'Agachamento peso corporal':['airsquat','Peso corporal'],
+ 'Remada curvada com halteres':['rowdb','Halteres'],
+ 'Agachamento sumô':['sumo','Halter (ou peso corporal)'],
+ 'Cadeira abdutora':['abd','Cadeira abdutora'],
+ 'Polichinelo':['jack','Peso corporal'],
+ 'Coice na polia':['kick','Polia baixa com tornozeleira'],
+ 'Burpee':['burpee','Peso corporal'],
+ 'Escalador':['climber','Peso corporal'],
+ 'Esteira':['tread','Esteira'],
+ 'Bicicleta ergométrica':['bike','Bicicleta ergométrica'],
+ 'Elevação pélvica no chão':['bridge','Colchonete']
 };
 /* --- interpolação + desenho --- */
 function lerp(a,b,e){if(Array.isArray(a))return a.map((v,i)=>v+(b[i]-v)*e);if(typeof a==='number')return a+(b-a)*e;return a}
@@ -338,7 +377,7 @@ function front3(m,e,g){const C=CUR||CH[g]||CH.f,s=mix(m.A,m.B,e),x=s.p[0],y=s.p[
   o+=`<path fill="${C.top}" d="M${x-15} ${N[1]+2}Q${x} ${N[1]-4} ${x+15} ${N[1]+2}L${x+14} ${N[1]+9}L${x-14} ${N[1]+9}Z"/>`;
   o+=arm(SR,ER,WR)+arm(SL,EL,WL)}
  else{
-  for(const sd of[-1,1]){const H=[x+sd*6,y+2],K=[x+sd*(s.bo?8.5:7),y+(s.bo?27:31)],A=[x+sd*8,145];
+  for(const sd of[-1,1]){const H=[x+sd*6,y+2],K=[x+sd*(s.kx??(s.bo?8.5:7)),y+(s.ky??(s.bo?27:31))],A=[x+sd*(s.ax??8),145];
    if(g==='m'){o+=limbF(K,A,4.8,3.4,C.skin)+limbF(H,K,7.4,5.4,C.skin)+limbF(H,lerpP(H,K,.6),8,7,C.leg);if(C.sock)o+=limbF(lerpP(K,A,.8),A,3.6,3.4,C.sock)}
    else o+=limbF(K,A,4.8,3.3,C.leg)+limbF(H,K,7.4,5.2,C.leg);
    o+=`<ellipse fill="${C.shoe}" cx="${A[0]+sd*2}" cy="147" rx="5.5" ry="3.2"/><path stroke="${C.sole}" stroke-width="1.6" d="M${A[0]+sd*2-5} 149.5h10"/>`}
