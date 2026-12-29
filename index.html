@@ -156,7 +156,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}bu
 </style>
 <section class="view" id="v-hoje"><div class="wrap" id="hoje-main">
   <div class="wk" id="wk"></div>
-  <button type="button" class="mon" id="mon" aria-label="Ver os níveis do seu monstro"></button>
+  <button type="button" class="mon" id="mon" aria-label="Ver os níveis do mascote"></button>
   <div class="chips" id="chips"></div>
   <article class="wcard" id="wcard" aria-live="polite"><p class="sub">Carregando…</p></article>
   <div class="acts" id="acts"></div>
@@ -556,10 +556,12 @@ function stats(extra){const p=plan(),isT=k=>trained(S.c[k])||k===extra||actsOn(k
  return{wk,target,streak:st,best,total,lw}}
 
 /* ---------- Mascote ---------- */
-const MLV=[[0,'Magrelo'],[20,'Esforçado'],[40,'Forte'],[60,'Brutal'],[80,'Monstro']];
+const MLV=[[0,'Magrelo','Magrela'],[30,'Esforçado','Esforçada'],[50,'Forte','Forte'],[80,'Brutal','Brutal'],[100,'Monstro','Monstra']];
+const FEM=()=>CHR().g==='f',LN=i=>MLV[i][FEM()?2:1];
+const PR=()=>FEM()?{ele:'ela',Ele:'Ela',seu:'sua',Seu:'Sua',mon:'monstra',SEU:'SUA',MON:'MONSTRA'}:{ele:'ele',Ele:'Ele',seu:'seu',Seu:'Seu',mon:'monstro',SEU:'SEU',MON:'MONSTRO'};
 const GAIN_GYM=5,GAIN_ACT=3,LOSS=5,GRACE=2;
 const lvOf=v=>{let i=0;MLV.forEach((x,j)=>{if(v>=x[0])i=j});return i};
-const mImg=i=>'mascote/nivel'+(i+1)+'.webp';
+const mImg=i=>'mascote/'+(FEM()?'f-':'')+'nivel'+(i+1)+'.webp';
 function monster(extra){const t=TODAY(),isT=k=>trained(S.c[k])||k===extra,isA=k=>actsOn(k).length>0;
  const ks=[...Object.keys(S.c),...S.a.map(a=>a.date)].concat(extra?[extra]:[]).filter(k=>k<=t).sort();
  let v=30,miss=0,todayGain=0;if(!ks.length)return{v,lv:lvOf(v),miss:0,todayGain:0,fresh:true};
@@ -569,21 +571,20 @@ function monster(extra){const t=TODAY(),isT=k=>trained(S.c[k])||k===extra,isA=k=
   else if(plan()&&k>=since()&&!sched(k)){}
   else if(k!==t){miss++;if(miss>GRACE)v=Math.max(0,v-LOSS)}}
  return{v,lv:lvOf(v),miss,todayGain}}
-function renderMon(){const m=monster(),nx=MLV[m.lv+1],base=MLV[m.lv][0],pc=nx?Math.round((m.v-base)/(nx[0]-base)*100):100;
+function renderMon(){const P=PR(),m=monster(),nx=MLV[m.lv+1],base=MLV[m.lv][0],pc=nx?Math.round((m.v-base)/(nx[0]-base)*100):100;
  let msg,cls='';
  const top=m.v>=100;
- if(m.todayGain){msg=top?'Treino de hoje feito: força máxima mantida. Monstro!':'Treino de hoje feito: +'+m.todayGain+' de força.';cls='good'}
- else if(m.miss>GRACE){msg=m.miss+' dias sem treinar: ele está perdendo músculo! Treine hoje para recuperar.';cls='warn2'}
- else if(m.miss===GRACE){msg='Amanhã ele começa a perder músculo. Bora treinar!';cls='warn2'}
- else if(m.fresh)msg='Treine para ele ganhar força e crescer.';
- else if(top)msg='Força máxima! Continue treinando para manter o seu monstro no topo.';
- else if(m.lv===MLV.length-1)msg='Ele já é um Monstro! Treine para chegar aos 100 e manter.';
- else msg='Treine hoje para ele ficar mais forte.';
- $('mon').innerHTML=`<img src="${mImg(m.lv)}" alt="Mascote no nível ${MLV[m.lv][1]}"><span class="mt"><small>SEU MONSTRO · NÍVEL ${m.lv+1}</small><b>${MLV[m.lv][1]}</b><span class="mb"><i style="width:${Math.max(4,pc)}%"></i></span><p class="${cls}">${msg}</p></span><span class="ch">${m.v}/100</span>`}
-function openMon(){const m=monster();
- openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Seu monstro</p><h3>${MLV[m.lv][1]} · ${m.v}/100</h3>
- <div class="mlv">${MLV.map((x,i)=>`<div class="${i===m.lv?'on':''} ${i>m.lv?'lk':''}"><img src="${mImg(i)}" alt="">${i+1}. ${x[1]}<br><span style="font-weight:500">${x[0]}+</span></div>`).join('')}</div>
- <ul class="rules"><li><b>+${GAIN_GYM} de força</b> a cada treino concluído</li><li><b>+${GAIN_ACT}</b> a cada atividade (corrida, bike…)</li><li>Descanso do plano não tira força</li><li>Depois de <b>${GRACE} dias</b> sem treinar, ele perde <b>${LOSS} por dia</b></li></ul>`,()=>{})}
+ if(m.todayGain){msg=top?'Treino de hoje feito: força máxima mantida. '+LN(4)+'!':'Treino de hoje feito: +'+m.todayGain+' de força.';cls='good'}
+ else if(m.miss>GRACE){msg=m.miss+' dias sem treinar: '+P.ele+' está perdendo músculo! Treine hoje para recuperar.';cls='warn2'}
+ else if(m.miss===GRACE){msg='Amanhã '+P.ele+' começa a perder músculo. Bora treinar!';cls='warn2'}
+ else if(m.fresh)msg='Treine para '+P.ele+' ganhar força e crescer.';
+ else if(top)msg='Força máxima! Continue treinando para manter '+P.seu+' '+P.mon+' no topo.';
+ else msg='Treine hoje para '+P.ele+' ficar mais forte.';
+ $('mon').innerHTML=`<img src="${mImg(m.lv)}" alt="Mascote no nível ${LN(m.lv)}"><span class="mt"><small>${P.SEU} ${P.MON} · NÍVEL ${m.lv+1}</small><b>${LN(m.lv)}</b><span class="mb"><i style="width:${Math.max(4,pc)}%"></i></span><p class="${cls}">${msg}</p></span><span class="ch">${m.v}/100</span>`}
+function openMon(){const m=monster(),P=PR();
+ openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">${P.Seu} ${P.mon}</p><h3>${LN(m.lv)} · ${m.v}/100</h3>
+ <div class="mlv">${MLV.map((x,i)=>`<div class="${i===m.lv?'on':''} ${i>m.lv?'lk':''}"><img src="${mImg(i)}" alt="">${i+1}. ${LN(i)}<br><span style="font-weight:500">${x[0]}%</span></div>`).join('')}</div>
+ <ul class="rules"><li><b>+${GAIN_GYM} de força</b> a cada treino concluído</li><li><b>+${GAIN_ACT}</b> a cada atividade (corrida, bike…)</li><li>Descanso do plano não tira força</li><li>Depois de <b>${GRACE} dias</b> sem treinar, ${P.ele} perde <b>${LOSS} por dia</b></li></ul>`,()=>{})}
 $('mon').onclick=()=>{if(ready)openMon()};
 
 /* ---------- Hoje ---------- */
@@ -728,7 +729,7 @@ function openFin(){if(!T)return;saveNow();const c=S.c[T.k],W=curW();
  renderFin();$('fin').classList.add('on');$('fin').scrollTop=0}
 function renderFin(){const m0=monster(),m1=monster(F.k),up=m1.lv>m0.lv,st=stats(F.k),MS=[5,10,25,50,100,200,500],nx=MS.find(x=>x>st.total)||1000,hit=MS.includes(st.total),prev=[...MS].reverse().find(x=>x<=st.total)||0;
  $('finb').innerHTML=`<div class="badge"><svg viewBox="0 0 350 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="40" y="40" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(30 45 42)"/><rect x="290" y="56" width="12" height="5" rx="2" fill="#86acd6" transform="rotate(-25 296 58)"/><rect x="60" y="165" width="9" height="5" rx="2" fill="#f1efe9" transform="rotate(60 64 167)"/><rect x="280" y="170" width="10" height="5" rx="2" fill="#ff5a33" transform="rotate(-50 285 172)"/><circle cx="86" cy="76" r="4" fill="#e8a93a"/><circle cx="268" cy="118" r="4" fill="#ff5a33"/><circle cx="52" cy="124" r="3" fill="#86acd6"/><circle cx="300" cy="146" r="3" fill="#f1efe9"/></svg><img class="finm" src="${mImg(m1.lv)}" alt="Mascote"><span class="gain">${m1.v-m0.v>0?'+'+(m1.v-m0.v)+' força':m1.v>=100?'Força máxima!':'+'+GAIN_GYM+' força'}</span></div>
- ${up?`<p class="lvup">Subiu para o nível ${m1.lv+1}: ${MLV[m1.lv][1]}!</p>`:''}
+ ${up?`<p class="lvup">Subiu para o nível ${m1.lv+1}: ${LN(m1.lv)}!</p>`:''}
  <h1 id="fintitle">Treino concluído!</h1><p class="sub">${esc([F.W.n,F.dur?F.dur+' min':'',F.ns+' séries',F.vol?fmt(F.vol,0)+' kg levantados':''].filter(Boolean).join(' · '))}</p>
  <div class="g2"><div class="hot"><b style="color:var(--acc2)">${IC.flame.replace('<svg','<svg width="22" height="22"')}${st.streak}</b><span>${st.streak===1?'dia seguido':'dias seguidos'}</span></div>
  ${F.pr?`<div><b><span style="color:#e8a93a;display:flex">${IC.trophy.replace('<svg','<svg width="22" height="22"')}</span>${fmt(F.pr.kg)} kg</b><span>recorde em ${esc(F.pr.n)}</span></div>`:`<div><b>${st.total}</b><span>treinos no total</span></div>`}</div>
@@ -944,7 +945,7 @@ function renderOnb(){const s=OB.s,dots=`<div class="odots" aria-label="Passo ${M
  const hd=`<div class="ohd">${dots}<button type="button" class="lnk" data-ob="skip">Pular</button></div>`;
  const art=`<div class="oart"><img src="${mImg(2)}" alt="Mascote do Monster Gym" style="height:150px"></div>`;
  let b='';
- if(s===0)b=`${art}<p class="eb">Pergunta 1 de 3</p><h1 id="onbt">Qual é o seu objetivo?</h1><p class="sub">Este é o seu monstro: ele fica mais forte a cada treino e perde músculo se você parar. Com 3 respostas a gente sugere o plano certo.</p><div class="opts" role="radiogroup" aria-label="Objetivo">${GOALS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.goal===g[0]}" data-goal="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
+ if(s===0)b=`${art}<p class="eb">Pergunta 1 de 3</p><h1 id="onbt">Qual é o seu objetivo?</h1><p class="sub">${FEM()?'Esta é a sua monstra: ela fica':'Este é o seu monstro: ele fica'} mais forte a cada treino e perde músculo se você parar. Com 3 respostas a gente sugere o plano certo.</p><div class="opts" role="radiogroup" aria-label="Objetivo">${GOALS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.goal===g[0]}" data-goal="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
  else if(s===1)b=`${art}<p class="eb">Pergunta 2 de 3</p><h1 id="onbt">Quantos dias por semana você pode treinar?</h1><div class="dgrid" role="radiogroup" aria-label="Dias por semana">${[2,3,4,5,6].map(n=>`<button type="button" role="radio" aria-checked="${OB.days===n}" data-days="${n}">${n}</button>`).join('')}</div>`;
  else if(s===2)b=`${art}<p class="eb">Pergunta 3 de 3</p><h1 id="onbt">Qual é o seu nível?</h1><div class="opts" role="radiogroup" aria-label="Nível">${LEVELS.map(g=>`<button type="button" class="opt" role="radio" aria-checked="${OB.level===g[0]}" data-level="${g[0]}"><span class="ic">${IC[g[2]]}</span><span><b>${g[0]}</b><small>${g[1]}</small></span></button>`).join('')}</div>`;
  else{const P=PB(recPlan());b=`${art}<p class="eb">Pronto!</p><h1 id="onbt">Seu plano sugerido</h1><div class="rec"><h2>${esc(P.name)}</h2><p class="sub" style="margin:0">${esc(P.level)} · ${P.week.filter(Boolean).length} dias por semana. Combina com ${OB.days} dias de treino e foco em ${OB.goal.toLowerCase()}.</p><div class="mini">${P.week.map((w,i)=>`<button type="button" class="${w?'t':''}" tabindex="-1" aria-hidden="true">${DS[i][0]}<span>${w?esc(P.w[w].s):'—'}</span></button>`).join('')}</div></div><p class="note" style="margin-top:12px">Você pode trocar os dias ou o plano depois, na aba Planos.</p>`}
@@ -1015,7 +1016,7 @@ function icsFor(time){const p=plan(),D=['MO','TU','WE','TH','FR','SA','SU'],by=w
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Monster Gym//PT','BEGIN:VEVENT','UID:treino-'+Date.now()+'@monster-gym','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(h)+p2(m)+'00','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY='+by.join(','),'SUMMARY:Treino ('+p.name+')','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:Hora do treino','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function openSettings(){const r=+S.profile?.rest||REST,hv=S.profile?.restHeavy!==false,p=plan(),ic=inClaude();
  openDlg(`<button type="button" class="dx" data-x aria-label="Fechar">×</button><p class="eb">Monster Gym</p><h3>Ajustes</h3>
- <p class="lbl">Personagem das animações</p><div class="chsel" id="chsel">${['f','m'].map(g=>`<button type="button" data-ch="${g}" aria-pressed="${CHR().g===g}"><svg class="fig" viewBox="0 -12 200 172" aria-hidden="true">${MOVES.frame3('squat',.6,g,CHR().sk)}</svg><span>${g==='f'?'Feminino':'Masculino'}</span></button>`).join('')}</div>
+ <p class="lbl">Personagem das animações e mascote</p><div class="chsel" id="chsel">${['f','m'].map(g=>`<button type="button" data-ch="${g}" aria-pressed="${CHR().g===g}"><svg class="fig" viewBox="0 -12 200 172" aria-hidden="true">${MOVES.frame3('squat',.6,g,CHR().sk)}</svg><span>${g==='f'?'Feminino':'Masculino'}</span></button>`).join('')}</div>
  <div class="tones" id="tones" role="radiogroup" aria-label="Tom de pele">${[['#ecc4a1','Claro'],['#c68a63','Médio'],['#8a5639','Escuro']].map(([c,l],i)=>`<button type="button" role="radio" data-sk="${i}" aria-checked="${CHR().sk===i||(CHR().sk==null&&i===(CHR().g==='m'?0:1))}" aria-label="Tom de pele ${l}" style="background:${c}"></button>`).join('')}<span class="note" style="margin:0">Tom de pele</span></div>
  <hr class="sep"><p class="lbl">Descanso entre séries</p><div class="seg3" id="rsel">${[60,90,120,180].map(v=>`<button type="button" data-rest="${v}" aria-pressed="${r===v}">${v<120?v+' s':v/60+' min'}</button>`).join('')}</div>
  <label class="tgl"><input type="checkbox" id="rheavy" ${hv?'checked':''}> +30 s nos exercícios pesados (agachamento, terra, supino…)</label>
@@ -1025,7 +1026,7 @@ function openSettings(){const r=+S.profile?.rest||REST,hv=S.profile?.restHeavy!=
  $('rsel').onclick=e=>{const b=e.target.closest('[data-rest]');if(!b)return;setP({rest:+b.dataset.rest});$('rsel').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('rheavy').onchange=e=>setP({restHeavy:e.target.checked});
  const redrawCh=()=>{TH={};const c=CHR();$('chsel').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.ch===c.g);b.querySelector('svg').innerHTML=MOVES.frame3('squat',.6,b.dataset.ch,c.sk)});$('tones').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',+b.dataset.sk===(c.sk??(c.g==='m'?0:1))))};
- $('chsel').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;setP({char:b.dataset.ch});redrawCh()};
+ $('chsel').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;setP({char:b.dataset.ch});redrawCh();if(typeof renderMon==='function'&&$('mon'))renderMon()};
  $('tones').onclick=e=>{const b=e.target.closest('[data-sk]');if(!b)return;setP({skin:+b.dataset.sk});redrawCh()};
  if(p)$('ricsb').onclick=()=>{const t=$('rtime').value||'18:00';setP({rtime:t});const txt=icsFor(t);
   if(ic){$('bout').innerHTML='<p class="note" style="margin-top:12px">Aqui no Claude o arquivo da agenda não pode ser baixado. Abra o app pelo site para usar o lembrete.</p>'}
