@@ -370,7 +370,7 @@ function figure3(m,id,e,g){const C=CUR||CH[g]||CH.f,s=pm(m,e),J={};
 function front3(m,e,g){const C=CUR||CH[g]||CH.f,s=pm(m,e),x=s.p[0],y=s.p[1],bk=s.bo?.55:1,N=[x,y-L.T*bk],sy=s.sy||0,mir=a=>180-a;
  const SR=[x+13,N[1]+4+sy],SL=[x-13,N[1]+4+sy];
  const as=s.as??1,ER=ad(SR,dir(s.ua,L.UA*as)),WR=ad(ER,dir(s.fa,L.FA*as)),EL=ad(SL,dir(mir(s.ua),L.UA*as)),WL=ad(EL,dir(mir(s.fa),L.FA*as));
- let o=(s.top?`<rect fill="#2b2f35" x="${x-16}" y="${N[1]-20}" width="32" height="${y-N[1]+46}" rx="8"/><rect fill="#3e4652" x="${x-16}" y="${y+26}" width="32" height="6"/>`:'')+(SC3[m.sc]??SC2[m.sc]??SC[m.sc])||'';
+ let o=(s.top?`<rect fill="#2b2f35" x="${x-16}" y="${N[1]-20}" width="32" height="${y-N[1]+46}" rx="8"/><rect fill="#3e4652" x="${x-16}" y="${y+26}" width="32" height="6"/>`:'')+((SC3[m.sc]??SC2[m.sc]??SC[m.sc])||'');
  if(m.cab)o+=`<path stroke="#7d8692" stroke-width="1.3" d="M${200-m.cab[0]} ${m.cab[1]}L${P2(WR)}M${m.cab[0]} ${m.cab[1]}L${P2(WL)}"/>`;
  const arm=(S,E,W)=>{let a=limbF(E,W,3.5,2.5,C.skin)+limbF(S,E,4.6,3.6,C.skin)+`<circle fill="${C.skin}" cx="${W[0].toFixed(1)}" cy="${W[1].toFixed(1)}" r="3.4"/>`;if(g==='m')a+=limbF(S,lerpP(S,E,.45),5.6,4.8,C.top);return a};
  const P=a=>a.map(P1).join('L');
