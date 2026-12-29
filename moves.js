@@ -73,9 +73,9 @@ const M={
   c:['Ponta dos pés no degrau, calcanhar livre.','Suba o máximo que puder e segure 1 segundo.','Desça alongando bem a panturrilha.']},
  calfseat:{sc:'calfseat',w:['pad','K'],A:{p:[84,111],t:-90,f:[118,144],toe:[130,145],h:[110,104]},B:{p:[84,111],t:-90,f:[118,136],toe:[130,145],h:[110,104]},
   c:['Apoio sobre a parte baixa das coxas.','Eleve os calcanhares o máximo possível.','Desça devagar, amplitude completa.']},
- bench:{sc:'bench',w:['bar','W'],A:{p:[138,108],t:180,th:20,sh:90,ua:-88,fa:-92},B:{p:[138,108],t:180,th:20,sh:90,ua:68,fa:-92},
+ bench:{sc:'bench',w:['bar','W'],A:{p:[138,108],t:180,th:20,sh:90,h:[95,63],ab:1},B:{p:[138,108],t:180,th:20,sh:90,h:[115,96],ab:1},
   c:['Escápulas encaixadas e pés firmes no chão.','Desça a barra até a linha do peito.','Empurre para cima sem tirar o quadril do banco.']},
- incline:{sc:'incline',w:['bar','W'],A:{p:[120,112],t:-145,th:15,sh:95,ua:-92,fa:-94},B:{p:[120,112],t:-145,th:15,sh:95,ua:40,fa:-96},
+ incline:{sc:'incline',w:['bar','W'],A:{p:[120,112],t:-145,th:15,sh:95,h:[86,42],ab:1},B:{p:[120,112],t:-145,th:15,sh:95,h:[104,77],ab:1},
   c:['Banco entre 30° e 45°.','Desça até a parte alta do peito.','Empurre na vertical, cotovelos levemente fechados.']},
  fly:{v:'front',sc:'',top:1,w:['db','W'],A:{p:[100,96],top:1,as:.3,ua:100,fa:80},B:{p:[100,96],top:1,as:1,ua:4,fa:14},
   c:['Deitado no banco, halteres acima do peito (vista de cima).','Abra os braços em arco, cotovelos levemente flexionados.','Volte "abraçando" até os halteres se encontrarem.']},
@@ -117,7 +117,7 @@ const M={
   c:['Pegada neutra (palmas viradas uma para a outra).','Suba sem girar o punho.','Cotovelos fixos ao lado do corpo.']},
  conc:{sc:'conc',w:['db','W'],A:{p:[82,114],t:-58,f:[118,148],ua:78,fa:86},B:{p:[82,114],t:-58,f:[118,148],ua:78,fa:-96},
   c:['Sentado, cotovelo apoiado na parte interna da coxa.','Flexione até o halter chegar perto do ombro.','Desça até estender totalmente.']},
- skull:{sc:'bench',w:['bar','W'],A:{p:[138,108],t:180,th:20,sh:90,ua:-100,fa:-94},B:{p:[138,108],t:180,th:20,sh:90,ua:-100,fa:102},
+ skull:{sc:'bench',w:['bar','W'],A:{p:[138,108],t:180,th:20,sh:90,ua:-98,fa:-92},B:{p:[138,108],t:180,th:20,sh:90,ua:-100,fa:-232},
   c:['Braços apontando para o teto, cotovelos fixos.','Desça a barra em direção à testa.','Estenda os cotovelos para voltar.']},
  dip:{sc:'dip',w:[],A:{p:[84,110],t:-93,f:[120,147],h:[72,111]},B:{p:[86,134],t:-95,f:[120,147],h:[72,111]},
   c:['Mãos na borda do banco, quadril perto dele.','Desça até ~90° nos cotovelos.','Empurre o banco para subir.']},
@@ -135,15 +135,15 @@ Object.assign(M,{
   c:['Pés bem afastados, pontas viradas para fora.','Desça com o tronco ereto, joelhos abrindo na direção dos pés.','Suba contraindo glúteos e parte interna da coxa.']},
  abd:{v:'front',sc:'abd',w:[],A:{p:[100,112],ax:9,kx:8,ky:9,ua:104,fa:80},B:{p:[100,112],ax:23,kx:24,ky:9,ua:104,fa:80},
   c:['Sentado, costas apoiadas, almofadas por fora dos joelhos.','Abra as pernas empurrando as almofadas para fora.','Segure 1 segundo e volte devagar.']},
- jack:{v:'front',sc:'',w:[],A:{p:[100,89],ax:8,kx:7,ua:84,fa:88},B:{p:[100,86],ax:24,kx:16,ua:-116,fa:-104},
+ jack:{v:'front',sc:'',w:[],A:{p:[100,89],ax:8,kx:7,ua:82,fa:86},C:{p:[100,89],ax:16,kx:11,ua:-2,fa:-6},B:{p:[100,89],ax:25,kx:15.5,ua:-104,fa:-100},
   c:['Em pé, pés juntos e braços ao lado do corpo.','Salte abrindo as pernas e levando os braços acima da cabeça.','Salte de volta à posição inicial, em ritmo constante.']},
  kick:{sc:'kick',w:[],A:{p:[104,89],t:-80,f:[106,148],f2:[100,146],h:[148,66]},B:{p:[104,89],t:-74,f:[106,148],f2:[50,112],h:[148,66]},
   c:['Tornozeleira presa na polia baixa, mãos apoiadas na máquina.','Leve a perna para trás e para cima, contraindo o glúteo.','Volte devagar, sem arquear a lombar.']},
- burpee:{sc:'',w:[],A:{p:[98,120],t:-46,f:[106,148],toe:[118,150],h:[128,147]},B:{p:[86,121],t:-26,f:[28,141],toe:[33,150],h:[124,148]},
+ burpee:{sc:'',w:[],A:{p:[98,120],t:-46,f:[106,148],toe:[118,150],h:[128,147]},C:{p:[94,110],t:-34,f:[52,124],toe:[48,134],h:[126,148]},B:{p:[86,121],t:-26,f:[28,141],toe:[33,150],h:[124,148]},
   c:['Agache e apoie as mãos no chão.','Jogue as pernas para trás até a posição de prancha.','Volte as pernas, levante e dê um pequeno salto.']},
- climber:{sc:'mat',w:[],A:{p:[86,121],t:-26,f:[28,141],toe:[33,150],f2:[30,143],h:[124,148]},B:{p:[86,119],t:-26,f:[74,140],toe:[84,148],f2:[30,143],h:[124,148]},
+ climber:{sc:'mat',w:[],A:{p:[88,118],t:-25,f:[98,142],toe:[107,149],f2:[30,142],toe2:[35,150],h:[124,148],lb:-1,lb2:-1},C:{p:[88,117],t:-24,f:[34,139],toe:[37,149],f2:[34,139],toe2:[37,149],h:[124,148],lb:-1,lb2:-1},B:{p:[88,118],t:-25,f:[30,142],toe:[35,150],f2:[98,142],toe2:[107,149],h:[124,148],lb:-1,lb2:-1},
   c:['Posição de prancha alta, mãos abaixo dos ombros.','Leve um joelho em direção ao peito, depois troque de perna.','Mantenha o quadril baixo e o ritmo rápido.']},
- tread:{sc:'tread',w:[],A:{p:[100,86],t:-88,f:[116,146],f2:[84,146],ua:66,fa:50},B:{p:[100,86],t:-88,f:[84,146],f2:[116,146],ua:112,fa:96},
+ tread:{sc:'tread',w:[],A:{p:[100,87],t:-87,f:[118,146],toe:[128,147],f2:[82,144],toe2:[92,148],ua:118,fa:98,ua2:66,fa2:-14},C:{p:[100,85],t:-88,f:[100,145],toe:[111,147],f2:[96,134],toe2:[104,141],ua:92,fa:50,ua2:92,fa2:50},B:{p:[100,87],t:-87,f:[82,144],toe:[92,148],f2:[118,146],toe2:[128,147],ua:66,fa:-14,ua2:118,fa2:98},
   c:['Comece devagar e aumente a velocidade aos poucos.','Passos naturais, postura ereta, sem segurar no painel.','Para mais intensidade, use inclinação.']},
  bike:{sc:'bike',w:[],A:{p:[92,102],t:-66,f:[118,136],f2:[100,132],h:[140,86]},B:{p:[92,102],t:-66,f:[100,132],f2:[118,136],h:[140,86]},
   c:['Ajuste o banco: joelho quase estendido embaixo.','Pedale em ritmo constante, tronco estável.','Varie a carga para fazer intervalos.']},
@@ -208,6 +208,7 @@ const EX={
 /* --- interpolação + desenho --- */
 function lerp(a,b,e){if(Array.isArray(a))return a.map((v,i)=>v+(b[i]-v)*e);if(typeof a==='number')return a+(b-a)*e;return a}
 function mix(A,B,e){const o={};for(const k in A)o[k]=k in B?lerp(A[k],B[k],e):A[k];return o}
+const pm=(m,e)=>m.C?(e<.5?mix(m.A,m.C,e*2):mix(m.C,m.B,(e-.5)*2)):mix(m.A,m.B,e);
 const P2=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
 const wt={
  bar:(p)=>`<circle class="wt" cx="${p[0]}" cy="${p[1]}" r="11"/><circle class="wth" cx="${p[0]}" cy="${p[1]}" r="2.5"/>`,
@@ -327,12 +328,12 @@ function torsoPart(P,N,t0,t1,fill,grow=0){const n=nrm(P,N),W=t=>t<.45?8+(.5*t/.4
 function limbF(A,B,w1,w2,fill){const n=nrm(A,B),p1=ad(A,[n[0]*w1,n[1]*w1]),p2=ad(B,[n[0]*w2,n[1]*w2]),p3=ad(B,[-n[0]*w2,-n[1]*w2]),p4=ad(A,[-n[0]*w1,-n[1]*w1]);
  return`<path fill="${fill}" d="M${P1(p1)}L${P1(p2)}L${P1(p3)}L${P1(p4)}Z"/><circle fill="${fill}" cx="${A[0].toFixed(1)}" cy="${A[1].toFixed(1)}" r="${w1}"/><circle fill="${fill}" cx="${B[0].toFixed(1)}" cy="${B[1].toFixed(1)}" r="${w2}"/>`}
 function bellyF(A,B,w1,w2,side,t0,t1,fill,k=1.3){return belly(A,B,w1,w2,side,t0,t1,'x').replace('class="x"',`fill="${fill}"`).replace(/Q([\d.-]+),([\d.-]+)/,(m,x,y)=>{const mid=lerpP(A,B,(t0+t1)/2);return'Q'+(mid[0]+(x-mid[0])*k/1.3).toFixed(1)+','+(mid[1]+(y-mid[1])*k/1.3).toFixed(1)})}
-function figure3(m,id,e,g){const C=CUR||CH[g]||CH.f,s=mix(m.A,m.B,e),J={};
+function figure3(m,id,e,g){const C=CUR||CH[g]||CH.f,s=pm(m,e),J={};
  J.P=s.p;J.N=ad(J.P,dir(s.t,L.T));J.H=ad(J.N,dir(s.t,13));
  if(s.h||s.hr){const T=s.h||ad(J.N,s.hr);[J.E,J.W]=ik(J.N,T,L.UA,L.FA,s.ab??1)}else{J.E=ad(J.N,dir(s.ua,L.UA));J.W=ad(J.E,dir(s.fa,L.FA))}
  if(s.f)[J.K,J.A]=ik(J.P,s.f,L.TH,L.SH,s.lb??-1);else{J.K=ad(J.P,dir(s.th,L.TH));J.A=ad(J.K,dir(s.sh,L.SH))}
- const toe=(K,A)=>s.toe?s.toe:s.tr?ad(A,s.tr):A[1]>=143?[A[0]+12,148]:ad(A,dir(ang(K,A)-90,11));
- const shoe=(K,A,dark)=>{const T=toe(K,A),a=ang(A,T),n=[-Math.sin(a*R),Math.cos(a*R)],h=ad(A,[-Math.cos(a*R)*3,-Math.sin(a*R)*3]),t2=ad(T,[Math.cos(a*R)*2,Math.sin(a*R)*2]);
+ const toe=(K,A,far)=>far&&s.f2?(s.toe2||(A[1]>=143?[A[0]+12,148]:ad(A,dir(ang(K,A)-90,11)))):s.toe?s.toe:s.tr?ad(A,s.tr):A[1]>=143?[A[0]+12,148]:ad(A,dir(ang(K,A)-90,11));
+ const shoe=(K,A,dark)=>{const T=toe(K,A,dark),a=ang(A,T),n=[-Math.sin(a*R),Math.cos(a*R)],h=ad(A,[-Math.cos(a*R)*3,-Math.sin(a*R)*3]),t2=ad(T,[Math.cos(a*R)*2,Math.sin(a*R)*2]);
   const top=[ad(h,[-n[0]*4,-n[1]*4]),ad(t2,[-n[0]*2,-n[1]*2])],bot=[ad(t2,[n[0]*2.6,n[1]*2.6]),ad(h,[n[0]*2.6,n[1]*2.6])];
   return`<path fill="${dark?'#bdb8ae':C.shoe}" d="M${P1(h)}L${P1(top[0])}Q${P1(ad(lerpP(h,t2,.5),[-n[0]*4.5,-n[1]*4.5]))} ${P1(top[1])}Q${P1(ad(t2,[n[0]*1.5,n[1]*1.5]))} ${P1(bot[0])}L${P1(bot[1])}Z"/><path stroke="${C.sole}" stroke-width="1.8" stroke-linecap="round" d="M${P1(bot[1])}L${P1(bot[0])}"/>`};
  const leg=(P,K,A,far)=>{const L1=far?C.leg2:C.leg,sk=far?C.skin2:C.skin;let o='';
@@ -345,6 +346,7 @@ function figure3(m,id,e,g){const C=CUR||CH[g]||CH.f,s=mix(m.A,m.B,e),J={};
  if(m.cab)o+=`<path stroke="#7d8692" stroke-width="1.3" d="M${m.cab[0]} ${m.cab[1]}L${P2(J.W)}"/>`;
  const off=[-2.5,-1.5],fo=p=>ad(p,off);
  if(s.f2){const[K2,A2]=ik(J.P,s.f2,L.TH,L.SH,s.lb2??-1);o+=leg(J.P,K2,A2,true)}else o+=leg(fo(J.P),fo(J.K),fo(J.A),true);
+ if(s.ua2!=null){const E2=ad(J.N,dir(s.ua2,L.UA)),W2=ad(E2,dir(s.fa2,L.FA));o+=arm(fo(J.N),fo(E2),fo(W2),true)}
  o+=arm(fo(J.N),fo(J.E),fo(J.W),true);
  // tronco
  if(g==='m'){o+=torsoPart(J.P,J.N,0,1,C.top,.6)+torsoPart(J.P,J.N,0,.14,C.leg,.9)}
@@ -365,7 +367,7 @@ function figure3(m,id,e,g){const C=CUR||CH[g]||CH.f,s=mix(m.A,m.B,e),J={};
  if(m.w[0]&&!m.wb)o+=WTD();
  return o}
 
-function front3(m,e,g){const C=CUR||CH[g]||CH.f,s=mix(m.A,m.B,e),x=s.p[0],y=s.p[1],bk=s.bo?.55:1,N=[x,y-L.T*bk],sy=s.sy||0,mir=a=>180-a;
+function front3(m,e,g){const C=CUR||CH[g]||CH.f,s=pm(m,e),x=s.p[0],y=s.p[1],bk=s.bo?.55:1,N=[x,y-L.T*bk],sy=s.sy||0,mir=a=>180-a;
  const SR=[x+13,N[1]+4+sy],SL=[x-13,N[1]+4+sy];
  const as=s.as??1,ER=ad(SR,dir(s.ua,L.UA*as)),WR=ad(ER,dir(s.fa,L.FA*as)),EL=ad(SL,dir(mir(s.ua),L.UA*as)),WL=ad(EL,dir(mir(s.fa),L.FA*as));
  let o=(s.top?`<rect fill="#2b2f35" x="${x-16}" y="${N[1]-20}" width="32" height="${y-N[1]+46}" rx="8"/><rect fill="#3e4652" x="${x-16}" y="${y+26}" width="32" height="6"/>`:'')+(SC3[m.sc]??SC2[m.sc]??SC[m.sc])||'';
